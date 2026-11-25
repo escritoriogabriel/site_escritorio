@@ -143,7 +143,7 @@ body.link-hub::before {
   border: 1px solid rgba(199, 164, 91, .65);
   border-radius: 50%;
   color: #ead49e;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: Inter, Arial, sans-serif;
   font-size: .85rem;
   font-weight: 700;
   letter-spacing: .05em;
@@ -177,7 +177,7 @@ body.link-hub::before {
   margin: 0;
   padding: 0;
   color: #fff;
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: Inter, Arial, sans-serif;
   font-size: clamp(2rem, 3.2vw, 2.7rem);
   font-weight: 700;
   letter-spacing: -.045em;
@@ -336,7 +336,7 @@ body.link-hub::before {
   margin: 0;
   padding: 0;
   color: var(--link-navy);
-  font-family: "Playfair Display", Georgia, serif;
+  font-family: Inter, Arial, sans-serif;
   font-size: clamp(1.8rem, 3vw, 2.25rem);
   letter-spacing: -.035em;
   line-height: 1.12;
@@ -825,4 +825,21 @@ body.link-hub::before {
   .link-area-grid .link-whatsapp--area-card {
     grid-column: auto;
   }
+}
+
+/* Visual system v3 — compact link hub hierarchy. */
+body.link-hub, body.link-hub button, body.link-hub a { font-family: Inter, Arial, sans-serif; }
+body.link-hub h1, body.link-hub h2, body.link-hub h3, body.link-hub strong { font-family: Inter, Arial, sans-serif; font-style: normal; font-weight: 500; text-wrap: balance; }
+.link-profile h1 { font-size: clamp(1.9rem, 3vw, 2.45rem); letter-spacing: -.035em; line-height: 1.1; }
+.link-section-heading h2 { font-size: clamp(1.65rem, 3vw, 2.15rem); letter-spacing: -.028em; line-height: 1.12; }
+.link-intro, .link-section-heading > p:last-child { font-size: .88rem; line-height: 1.6; }
+.link-area-copy strong { font-size: .86rem; font-weight: 500; }
+.link-area-copy small { font-size: .72rem; font-weight: 400; }
+.link-whatsapp-copy strong, .link-help-copy h3 { font-weight: 500; }
+.link-whatsapp, .link-help > a, .link-footer-actions a { font-size: .82rem; font-weight: 500; }
+.link-live, .link-trust-row { display: none !important; }
+@media (max-width: 600px) {
+  .link-profile h1 { font-size: clamp(1.85rem, 8vw, 2.3rem); }
+  .link-section-heading h2 { font-size: 1.75rem; }
+  .link-area-copy strong { font-size: .84rem; }
 }

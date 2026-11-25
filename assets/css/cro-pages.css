@@ -14,7 +14,7 @@
   --cro-shadow: 0 18px 50px rgba(8, 23, 37, .12);
   --cro-shadow-soft: 0 8px 24px rgba(8, 23, 37, .08);
   --cro-radius: 16px;
-  --cro-serif: "Playfair Display", Georgia, serif;
+  --cro-serif: Inter, Arial, sans-serif;
   --cro-sans: Inter, Arial, sans-serif;
 }
 
@@ -2195,3 +2195,100 @@ body.cro-page .cro-persistent-ctas { isolation: isolate; }
   opacity: .84;
 }
 .cro-text-link:hover { opacity: 1; color: var(--cro-navy); }
+
+/* Visual system v3 — compact hierarchy, one type family, calmer spacing. */
+:root {
+  --cro-type: Inter, Arial, sans-serif;
+  --cro-body-size: 1rem;
+  --cro-heading-weight: 500;
+}
+
+body.cro-page,
+body.cro-page button,
+body.cro-page input,
+body.cro-page select,
+body.cro-page textarea {
+  font-family: var(--cro-type);
+  font-weight: 400;
+}
+
+body.cro-page h1,
+body.cro-page h2,
+body.cro-page h3,
+body.cro-page h4,
+body.cro-page strong,
+body.cro-page .cro-eyebrow,
+body.cro-page .cro-button,
+body.cro-page .cro-nav a,
+body.cro-page .cro-text-link,
+body.cro-page .cro-footer h2 {
+  font-family: var(--cro-type);
+}
+
+body.cro-page h1,
+body.cro-page h2,
+body.cro-page h3,
+body.cro-page h4 {
+  font-style: normal;
+  font-weight: var(--cro-heading-weight);
+  text-wrap: balance;
+}
+
+body.cro-page h1 { font-size: clamp(2rem, 4.7vw, 3.75rem); letter-spacing: -.035em; line-height: 1.08; }
+body.cro-page h2 { font-size: clamp(1.7rem, 3.5vw, 2.75rem); letter-spacing: -.028em; line-height: 1.12; }
+body.cro-page h3 { font-size: 1rem; letter-spacing: -.01em; line-height: 1.3; }
+body.cro-page p,
+body.cro-page li { font-weight: 400; }
+
+.cro-hero { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.cro-hero h1 { max-width: 18ch; margin-bottom: 1rem; }
+.cro-hero-lead { max-width: 60ch; font-size: clamp(.98rem, 1.5vw, 1.08rem); line-height: 1.65; }
+.cro-section { padding-block: clamp(3.75rem, 7vw, 6rem); }
+.cro-section-heading { max-width: 700px; margin-bottom: 2rem; }
+.cro-section-heading h2 { margin-bottom: .65rem; }
+.cro-section-heading p { font-size: .96rem; line-height: 1.65; }
+.cro-card { padding: 1.25rem; }
+.cro-card h3 { padding: 0; font-size: 1rem; font-weight: 500; }
+.cro-card p,
+.cro-card ul { padding: 0; font-size: .87rem; line-height: 1.6; }
+.cro-text-link { font-size: .87rem; font-weight: 500; }
+.cro-button { min-height: 44px; padding: .7rem 1rem; font-size: .87rem; font-weight: 500; }
+.cro-eyebrow { font-size: .7rem; font-weight: 500; letter-spacing: .09em; }
+.cro-nav a:not(.cro-button) { font-weight: 500; }
+.cro-hero-card h2,
+.cro-two-col h2,
+.cro-authority h2,
+.cro-faq-intro h2,
+.cro-contact h2,
+.cro-final-cta h2 { font-family: var(--cro-type); font-weight: 500; }
+.cro-hero-card>p,
+.cro-hero-card li,
+.cro-check-list li,
+.cro-solution-row p,
+.cro-process-step p,
+.cro-faq-list summary,
+.cro-faq-list details p { font-size: .9rem; font-weight: 400; }
+.cro-authority-photo img { object-position: center 18%; }
+.cro-map-badge,
+.confidence-badges,
+.situation-hint,
+.cro-credential-list { display: none !important; }
+
+@media (max-width: 720px) {
+  .cro-container { width: min(100% - 1.5rem, 1160px); }
+  .cro-hero { padding-block: 3rem 3.25rem; }
+  .cro-hero h1 { max-width: 16ch; font-size: clamp(2rem, 9.5vw, 2.8rem); line-height: 1.08; }
+  .cro-section { padding-block: 3.5rem; }
+  .cro-section-heading h2 { font-size: clamp(1.65rem, 8vw, 2.25rem); }
+  .cro-card { padding: 1.1rem; }
+  .cro-authority-photo img { object-position: center 15%; }
+  .cro-mobile-cta { padding: .5rem .65rem; }
+}
+
+@media (max-width: 390px) {
+  .cro-container { width: min(100% - 1.25rem, 1160px); }
+  .cro-hero h1 { font-size: 2rem; }
+  .cro-button { font-size: .84rem; }
+}
+.cro-page h1 em, .cro-page h2 em, .cro-page h3 em { font-style: normal; }
+.cro-page strong { font-weight: 500; }
