@@ -2345,3 +2345,188 @@ body.cro-page li { font-weight: 400; }
   .cro-hero h1 { font-size: 2.35rem; }
   .cro-logo img { width: min(190px, 54vw); }
 }
+
+
+
+
+/* HOME — camada final alinhada ao modelo novo */
+body.cro-page {
+  background: #faf9f6;
+  color: #182534;
+  font-family: 'Inter', system-ui, sans-serif;
+  line-height: 1.65;
+}
+
+.cro-container { width: min(1180px, calc(100% - 2rem)); }
+.cro-hero {
+  padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(4.25rem, 8vw, 6.5rem);
+  background: linear-gradient(135deg, #081725 0%, #10243a 68%, #173b5a 100%);
+  color: #fff;
+}
+.cro-hero::before { background: rgba(199, 164, 91, .1); }
+.cro-hero::after { background: rgba(92, 157, 197, .12); }
+.cro-hero-grid {
+  grid-template-columns: minmax(0, 1.2fr) minmax(310px, .8fr);
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+.cro-hero-grid > div:first-child { min-width: 0; }
+.cro-eyebrow {
+  margin: 0 0 1rem;
+  padding: 0;
+  color: #c7a45b;
+  font-size: .72rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+}
+.cro-eyebrow::before { display: none; }
+.cro-eyebrow--light { color: #dabe81; }
+.cro-hero h1 {
+  max-width: 700px;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  color: #fff;
+  font-family: 'Playfair Local', Georgia, serif;
+  font-size: clamp(2.55rem, 5.2vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -.025em;
+  line-height: 1.08;
+}
+.cro-hero-lead {
+  max-width: 650px;
+  margin: 0 0 1.7rem;
+  padding: 0;
+  color: rgba(255,255,255,.78);
+  font-size: clamp(1rem, 2vw, 1.12rem);
+  line-height: 1.75;
+}
+.cro-actions {
+  width: auto;
+  margin: 0;
+  justify-content: flex-start;
+  gap: .75rem;
+}
+.cro-button { min-height: 46px; border-radius: 6px; padding: .82rem 1.15rem; }
+.cro-button--whatsapp { background: #1eaf5a; box-shadow: 0 8px 20px rgba(30,175,90,.2); }
+.cro-button--whatsapp:hover { background: #17914a; }
+.cro-button--outline-light { border: 1px solid rgba(255,255,255,.28); background: rgba(255,255,255,.05); color: #fff !important; }
+.cro-button--outline-light:hover { background: rgba(255,255,255,.12); border-color: #c7a45b; }
+.cro-hero-trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .55rem 1.25rem;
+  margin: 1rem 0 0;
+  color: rgba(255,255,255,.66);
+  font-size: .78rem;
+}
+.cro-hero-trust span { display: inline-flex; align-items: center; gap: .35rem; }
+.cro-hero-trust i { color: #6bd58e; }
+.cro-hero-card {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid rgba(199,164,91,.42);
+  border-radius: 10px;
+  background: rgba(255,255,255,.07);
+  box-shadow: 0 18px 44px rgba(0,0,0,.2);
+}
+.cro-hero-card-tag {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: .28rem .6rem;
+  border-radius: 5px;
+  background: #c7a45b;
+  color: #081725;
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.cro-hero-card h2 {
+  margin: 0 0 .75rem;
+  padding: 0;
+  color: #fff;
+  font-family: 'Playfair Local', Georgia, serif;
+  font-size: clamp(1.65rem, 3vw, 2.1rem);
+  line-height: 1.15;
+}
+.cro-hero-card p { margin: 0 0 1.1rem; padding: 0; color: rgba(255,255,255,.72); font-size: .92rem; }
+.cro-hero-card ul { display: grid; gap: .7rem; margin: 0 0 1.2rem; padding: 0; list-style: none; }
+.cro-hero-card li { display: flex; gap: .6rem; color: rgba(255,255,255,.86); font-size: .86rem; }
+.cro-hero-card li i { margin-top: .25rem; color: #dabe81; }
+.cro-hero-card-link { color: #dabe81; font-size: .86rem; font-weight: 800; text-decoration: none; }
+.cro-hero-card-link:hover { color: #fff; }
+
+.cro-proof-strip { background: #081725; border-top: 1px solid rgba(255,255,255,.08); }
+.cro-proof-item { padding: 1.35rem 1rem; border-color: rgba(255,255,255,.12); }
+.cro-proof-item strong { color: #dabe81; font-family: 'Playfair Local', Georgia, serif; font-size: 1rem; }
+.cro-proof-item span { color: rgba(255,255,255,.68); }
+
+.cro-section { padding: clamp(4.5rem, 8vw, 7rem) 0; }
+.cro-section--mist { background: #f6f5f2; }
+.cro-section--navy { background: linear-gradient(120deg, #081725, #173b5a); }
+.cro-section-heading { max-width: 720px; margin: 0 auto 2.5rem; text-align: center; }
+.cro-section-heading h2, .cro-faq-intro h2, .cro-contact h2 {
+  margin: 0 0 .8rem;
+  padding: 0;
+  font-family: 'Playfair Local', Georgia, serif;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  line-height: 1.12;
+}
+.cro-section-heading h2 { color: #10243a; font-size: clamp(2rem, 4vw, 3rem); }
+.cro-section-heading p, .cro-faq-intro p { margin: 0 auto; padding: 0; color: #617083; font-size: .98rem; line-height: 1.75; }
+.cro-card-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.cro-card { padding: 1.35rem; border-radius: 6px; background: #fff; box-shadow: 0 4px 12px rgba(26,26,26,.06); }
+.cro-card:hover, .cro-card:focus-visible { border-color: #d4a84b; box-shadow: 0 8px 24px rgba(26,26,26,.08); transform: translateY(-2px); }
+.cro-card h3 { margin: .9rem 0 .45rem; padding: 0; color: #10243a; font-family: 'Playfair Local', Georgia, serif; font-size: 1.2rem; line-height: 1.2; }
+.cro-card p { margin: 0 0 1rem; padding: 0; color: #617083; font-size: .88rem; line-height: 1.65; }
+.cro-card .cro-text-link { color: #10243a; font-size: .8rem; }
+.cro-card .cro-icon { border-radius: 6px; background: #f4ead4; color: #9f7e38; }
+.cro-unsure-banner { margin-top: 1.25rem; border-radius: 6px; }
+
+.cro-authority { grid-template-columns: minmax(220px, .65fr) minmax(0, 1.35fr); gap: clamp(2rem, 7vw, 5rem); }
+.cro-authority-photo { border-radius: 8px; box-shadow: 14px 14px 0 rgba(199,164,91,.75); }
+.cro-authority h2 { margin: 0 0 .8rem; padding: 0; font-size: clamp(2rem, 4vw, 3rem); }
+.cro-authority p { margin: 0 0 .85rem; padding: 0; line-height: 1.75; }
+.cro-credential-list li { border-radius: 6px; background: rgba(199,164,91,.14); }
+
+.cro-process-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.cro-process-step { min-height: 100%; padding: 1.15rem; border-top: 2px solid #c7a45b; border-radius: 6px; box-shadow: 0 4px 12px rgba(26,26,26,.06); }
+.cro-process-step h3 { margin: 0; padding: 0; font-family: 'Playfair Local', Georgia, serif; font-size: 1.12rem; line-height: 1.25; }
+.cro-process-step p { margin: .75rem 0 0; padding: 0; line-height: 1.65; }
+
+.cro-related-home { background: #fff; }
+.cro-related-card { border-radius: 6px; background: #f6f5f2; }
+.cro-related-card h3 { font-family: 'Playfair Local', Georgia, serif; }
+.cro-faq { grid-template-columns: minmax(230px, .72fr) minmax(0, 1.28fr); gap: clamp(2rem, 7vw, 6rem); }
+.cro-faq-intro h2 { color: #10243a; font-size: clamp(2rem, 4vw, 3rem); }
+.cro-faq-list { gap: .7rem; }
+.cro-faq-list details { border-radius: 6px; }
+.cro-faq-list summary { min-height: 44px; padding: 1rem 1.1rem; }
+.cro-contact { padding-bottom: clamp(4.5rem, 8vw, 7rem); }
+.cro-contact h2 { font-size: clamp(2rem, 4vw, 3rem); }
+
+@media (max-width: 980px) {
+  .cro-hero-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+  .cro-hero-card { max-width: 620px; }
+  .cro-process-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 720px) {
+  .cro-container { width: min(100% - 2rem, 1180px); }
+  .cro-hero { padding-block: 3.5rem 3.75rem; }
+  .cro-hero h1 { font-size: clamp(2.35rem, 11vw, 3.3rem); }
+  .cro-actions { flex-direction: column; align-items: stretch; }
+  .cro-actions .cro-button { width: 100%; }
+  .cro-hero-trust { display: grid; gap: .45rem; }
+  .cro-proof-grid { grid-template-columns: repeat(2, 1fr); }
+  .cro-proof-item { padding: 1rem .65rem; }
+  .cro-section { padding-block: 3.75rem; }
+  .cro-card-grid, .cro-process-grid, .cro-related-grid { grid-template-columns: 1fr; }
+  .cro-card { padding: 1.15rem; }
+  .cro-authority { grid-template-columns: 1fr; gap: 2rem; }
+  .cro-authority-photo { width: min(260px, 80vw); margin-inline: auto; }
+  .cro-authority h2 { text-align: left; }
+  .cro-faq { grid-template-columns: 1fr; gap: 2rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cro-button, .cro-card { transition: none; }
+}
