@@ -1681,3 +1681,59 @@ h2 { font-size: clamp(1.7rem, 3.5vw, 2.75rem); letter-spacing: -.028em; line-hei
   .intention-card small { font-size: .86rem; }
 }
 @media (max-width: 390px) { h1 { font-size: 2rem; } .button, .header-cta, .mobile-cta a { font-size: .84rem; } }
+
+
+/* Redesign editorial 2026 — refinamento mobile-first */
+@font-face {
+  font-family: 'Playfair Local';
+  font-style: normal;
+  font-weight: 600 800;
+  font-display: swap;
+  src: url('../webfonts/playfair-display-latin.woff2') format('woff2');
+}
+
+:root {
+  --gold: #c97832;
+  --gold-soft: #f7e9dc;
+  --line: #dfe5eb;
+  --serif: 'Playfair Local', Georgia, serif;
+}
+
+body { background: var(--paper); }
+h1, h2, .hero-note h2, .situation strong, .process-list strong, .authority h2, .related-card h3 { font-family: var(--serif); }
+
+.hero-grid { grid-template-columns: minmax(0, 760px); gap: 0; }
+.hero-copy { max-width: 760px; }
+.hero { padding-block: clamp(3.5rem, 8vw, 6.5rem); }
+.hero h1 { max-width: 760px; }
+
+.section-related { background: #fff; padding-block: 54px; border-top: 1px solid var(--line); }
+.related-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.related-card { display: flex; flex-direction: column; min-height: 100%; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); color: var(--ink); text-decoration: none; transition: border-color .2s ease, box-shadow .2s ease, transform .2s ease; }
+.related-card:hover { border-color: var(--gold); box-shadow: 0 10px 24px rgba(16, 36, 58, .08); transform: translateY(-2px); }
+.related-card h3 { margin: 0 0 7px; color: var(--navy); font-size: 1.15rem; line-height: 1.2; }
+.related-card p { margin: 0 0 14px; color: var(--muted); font-size: .86rem; line-height: 1.55; }
+.related-link { margin-top: auto; color: var(--navy); font-size: .78rem; font-weight: 800; }
+
+.section-process { background: #fff; }
+.process-grid { gap: 48px; }
+.process-grid .section-heading p { max-width: 500px; color: var(--muted); font-size: 1rem; }
+.process-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; border-top: 1px solid var(--line); }
+.process-list li { min-height: 112px; }
+
+.authority { background: linear-gradient(120deg, var(--navy), #1a4668); }
+.eyebrow, .eyebrow-light { color: var(--gold); }
+
+@media (max-width: 820px) {
+  .hero { padding-block: 46px 44px; }
+  .hero-grid { gap: 0; }
+  .process-list { grid-template-columns: 1fr; }
+  .section-related { padding-block: 44px; }
+  .related-grid { grid-template-columns: 1fr; gap: 10px; }
+  .related-card { padding: 17px; }
+}
+
+@media (max-width: 430px) {
+  .hero h1 { font-size: 38px; }
+  .section-related .section-heading h2 { font-size: 29px; }
+}
