@@ -2271,8 +2271,7 @@ body.cro-page li { font-weight: 400; }
 .cro-authority-photo img { object-position: center 18%; }
 .cro-map-badge,
 .confidence-badges,
-.situation-hint,
-.cro-credential-list { display: none !important; }
+.situation-hint { display: none !important; }
 
 @media (max-width: 720px) {
   .cro-container { width: min(100% - 1.5rem, 1160px); }
