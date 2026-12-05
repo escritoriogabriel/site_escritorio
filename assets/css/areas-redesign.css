@@ -1737,3 +1737,133 @@ h1, h2, .hero-note h2, .situation strong, .process-list strong, .authority h2, .
   .hero h1 { font-size: 38px; }
   .section-related .section-heading h2 { font-size: 29px; }
 }
+
+
+/* Acesso rápido por tema — cards de navegação entre especialidades */
+.acesso-rapido-temas {
+  padding: 64px 20px;
+  background-color: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+.acesso-rapido-temas .container {
+  max-width: 1140px;
+  margin: 0 auto;
+}
+
+.acesso-rapido-header {
+  text-align: center;
+  max-width: 680px;
+  margin: 0 auto 40px;
+}
+
+.acesso-rapido-header .badge-secao {
+  display: inline-block;
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: #b48a3e;
+  background-color: rgba(180, 138, 62, .12);
+  padding: 6px 14px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+
+.acesso-rapido-header h2 {
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.acesso-rapido-header p {
+  font-size: 1rem;
+  color: #475569;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.temas-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 18px;
+}
+
+.tema-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  background-color: #fff;
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid #0f172a;
+  border-radius: 8px;
+  padding: 20px 22px;
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+}
+
+.tema-card:hover,
+.tema-card:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, .08);
+  border-color: #cbd5e1;
+  border-left-color: #b48a3e;
+}
+
+.tema-card:focus-visible {
+  outline: 3px solid rgba(180, 138, 62, .45);
+  outline-offset: 3px;
+}
+
+.tema-conteudo h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+  margin: 0 0 6px;
+  transition: color .2s ease;
+}
+
+.tema-card:hover .tema-conteudo h3,
+.tema-card:focus-visible .tema-conteudo h3 {
+  color: #b48a3e;
+}
+
+.tema-conteudo p {
+  font-size: .9rem;
+  color: #64748b;
+  margin: 0;
+  line-height: 1.45;
+}
+
+.tema-seta {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #94a3b8;
+  transition: transform .2s ease, color .2s ease;
+  flex-shrink: 0;
+}
+
+.tema-card:hover .tema-seta,
+.tema-card:focus-visible .tema-seta {
+  color: #b48a3e;
+  transform: translateX(4px);
+}
+
+@media (max-width: 600px) {
+  .acesso-rapido-temas {
+    padding: 44px 16px;
+  }
+
+  .acesso-rapido-header h2 {
+    font-size: 1.5rem;
+  }
+
+  .temas-grid {
+    grid-template-columns: 1fr;
+  }
+}
