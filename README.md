@@ -30,3 +30,41 @@ A URL `/novo` permanece como variante de campanha do Direito do Trabalho, com `n
 Cada página indexável possui title, meta description, canonical, Open Graph, dados estruturados de serviço jurídico e, nas landing pages, FAQ Schema. Os links internos conectam hubs, subpáginas, Contato e áreas relacionadas. As mensagens de WhatsApp e os eventos de conversão identificam a página e a situação informada pelo visitante.
 
 A comunicação é informativa e responsável. O site evita promessa de resultado, garantia de vitória, comparação indevida e afirmações absolutas; a persuasão vem de clareza, especificidade, metodologia e explicação do próximo passo.
+
+## Blog e tipografia
+
+Os títulos usam Zodiak Bold, o texto corrido usa Supreme Regular e elementos de interface/badges usam General Sans. As fontes são carregadas por `assets/css/fonts.css`. O índice do blog e as páginas de artigo compartilham `assets/css/blog.css`; a prévia na página inicial é horizontal, acessível por teclado e limitada a até 60svh.
+
+## Importação de publicações do Google Business Profile
+
+O importador `scripts/sync-gmn-blog.js` usa a Business Profile API (Local Posts API v4) para buscar publicações `LIVE` e gravar somente arquivos Markdown com `status: draft` em `content/blog-drafts/`. Essa pasta é ignorada pelo Git. A sincronização não executa build, não altera o índice público e nunca faz commit ou push. O script deduplica pela identificação estável da publicação do Google e sugere categoria; isso não substitui revisão editorial ou jurídica.
+
+### Pré-requisitos de acesso
+
+O proprietário do Perfil da Empresa deve configurar um projeto Google Cloud, habilitar/obter aprovação para a Business Profile API conforme os requisitos vigentes do Google, autorizar OAuth para a conta e localização corretas e usar o escopo `https://www.googleapis.com/auth/business.manage`. O link compartilhado do perfil, por si só, não concede acesso à API. Nunca coloque tokens no repositório nem os envie em mensagens.
+
+Referências do Google: [requisitos básicos e configuração do projeto](https://developers.google.com/my-business/content/basic-setup), [fluxo OAuth](https://developers.google.com/my-business/content/implement-oauth) e [endpoint de listagem de publicações locais](https://developers.google.com/my-business/reference/rest/v4/accounts.locations.localPosts/list).
+
+Crie um arquivo `.env` local (já ignorado pelo Git) com os valores obtidos de forma segura:
+
+```dotenv
+GOOGLE_CLIENT_ID=...
+GOOGLE_CLIENT_SECRET=...
+GOOGLE_REFRESH_TOKEN=...
+GOOGLE_BUSINESS_ACCOUNT_ID=...
+GOOGLE_BUSINESS_LOCATION_ID=...
+```
+
+O token de atualização precisa ter sido emitido com o escopo indicado e para um usuário que possa administrar a localização. Alternativamente, `GOOGLE_ACCESS_TOKEN` aceita um token de curta duração para teste, mas não é adequado para execução recorrente.
+
+### Importar e revisar
+
+Com Node.js 18 ou superior, execute:
+
+```sh
+node scripts/sync-gmn-blog.js --from-google
+```
+
+Para usar apenas a fila JSON legada `data/gmn-posts.json`, execute `node scripts/sync-gmn-blog.js --queue`; `--both` lê as duas fontes. O arquivo `scripts/rodar-sync-blog.bat` importa do Google, mas não publica nem sincroniza alterações com o GitHub.
+
+Abra os Markdown em `content/blog-drafts/` e confirme a precisão, atualidade e adequação de toda informação jurídica. O post original é apenas insumo: o importador não inventa fundamentação nem transforma automaticamente uma publicação curta em parecer ou orientação jurídica. Após revisão e aprovação do responsável, mova manualmente o arquivo aprovado para `content/blog/`, remova o checklist interno, troque `status: draft` por `status: published` e execute `node scripts/build-blog.js`. Revise o diff e publique pelo fluxo normal do repositório. O build ignora rascunhos; a aprovação e o envio permanecem ações explícitas.

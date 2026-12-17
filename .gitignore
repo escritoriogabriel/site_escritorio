@@ -3,3 +3,10 @@
 # Ferramentas locais / dados de ambiente
 .freebuff/
 .DS_Store
+.env
+.env.*
+!.env.example
+/content/blog-drafts/
+*.pem
+*.p12
+*service-account*.json

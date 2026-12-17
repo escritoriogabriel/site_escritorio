@@ -16,11 +16,27 @@ function escapeHtml(text = '') {
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;');
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
 }
 
 function formatInline(text) {
-  return text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+  return escapeHtml(text).replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+}
+
+function escapeJsonLd(json) {
+  return String(json).replace(/</g, '\\u003c').replace(/>/g, '\\u003e').replace(/&/g, '\\u0026');
+}
+
+function isValidSlug(slug) {
+  return /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(String(slug || '')) && slug.length <= 60;
+}
+
+function publicImageUrl(image) {
+  const value = String(image || '');
+  if (/^https:\/\//i.test(value)) return value;
+  if (/^\/(?!\/)[a-zA-Z0-9_./-]+$/.test(value)) return value;
+  return '/assets/img/advogado-gabriel.webp';
 }
 
 function parseMarkdown(md) {
@@ -37,6 +53,9 @@ function parseMarkdown(md) {
 
   if (!meta.slug || !meta.title || !meta.description) {
     throw new Error('Frontmatter deve conter ao menos: slug, title e description.');
+  }
+  if (!isValidSlug(meta.slug)) {
+    throw new Error(`Slug inválido: ${meta.slug}`);
   }
 
   const htmlBody = match[2]
@@ -67,36 +86,47 @@ function parseMarkdown(md) {
 }
 
 function renderCard({ meta }) {
-  const category = meta.category || 'servidores';
+  const category = meta.category || 'informativo';
   const badge = meta.badge || 'Informativo Jurídico';
   const cardTitle = meta.cardTitle || meta.title;
-  const image = meta.image || '/assets/img/advogado-gabriel.webp';
+  const image = publicImageUrl(meta.image);
+  const readingTime = meta.readingTime || '4 min';
 
-  return `        <article class="blog-sidebar-card blog-card" data-category="${escapeHtml(category)}">
-          <a href="/blog/${escapeHtml(meta.slug)}/" class="blog-card-media" aria-label="Ler artigo: ${escapeHtml(cardTitle)}">
-            <img src="${escapeHtml(image)}" alt="${escapeHtml(cardTitle)}" width="640" height="360" loading="lazy">
-          </a>
-          <div class="blog-card-body">
-            <div>
-              <span class="blog-sidebar-tag">${escapeHtml(badge)}</span>
-              <h2>
-                <a href="/blog/${escapeHtml(meta.slug)}/">
-                  ${escapeHtml(cardTitle)}
-                </a>
-              </h2>
+  return `        <article class="cro-blog-card" data-category="${escapeHtml(category)}">
+          <a href="/blog/${escapeHtml(meta.slug)}/" class="cro-blog-card-link">
+            <span class="cro-blog-card-media">
+              <img src="${escapeHtml(image)}" alt="${escapeHtml(cardTitle)}" width="800" height="450" loading="lazy" decoding="async">
+            </span>
+            <span class="cro-blog-card-body">
+              <span class="cro-blog-card-meta">
+                <span class="cro-blog-badge">${escapeHtml(badge)}</span>
+                <span class="cro-blog-reading">${escapeHtml(readingTime)}</span>
+              </span>
+              <h3>${escapeHtml(cardTitle)}</h3>
               <p>${escapeHtml(meta.description)}</p>
-            </div>
-            <a href="/blog/${escapeHtml(meta.slug)}/" class="blog-btn-outline blog-btn-full">
-              Ler artigo completo <i class="fas fa-arrow-right" aria-hidden="true"></i>
-            </a>
-          </div>
+              <span class="cro-blog-card-cta">Ler artigo <i class="fas fa-arrow-right" aria-hidden="true"></i></span>
+            </span>
+          </a>
         </article>`;
+}
+
+function replaceGeneratedCards(html, startMarker, endMarker, cards) {
+  const start = `<!-- ${startMarker} -->`;
+  const end = `<!-- ${endMarker} -->`;
+  const escapedStart = start.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const escapedEnd = end.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(`${escapedStart}[\\s\\S]*?${escapedEnd}`);
+  if (!pattern.test(html)) {
+    console.warn(`[AVISO] Marcadores ${startMarker}/${endMarker} ausentes; cards não foram atualizados nesse arquivo.`);
+    return html;
+  }
+  return html.replace(pattern, `${start}\n${cards.join('\n')}\n${end}`);
 }
 
 function renderArticle({ meta, htmlBody }) {
   const badge = meta.badge || 'Informativo Jurídico';
   const readingTime = meta.readingTime || '4 min';
-  const image = meta.image || '/assets/img/advogado-gabriel.webp';
+  const image = publicImageUrl(meta.image);
   const imageUrl = image.startsWith('http') ? image : `https://www.gabrielcorrea.adv.br${image}`;
   const waText = encodeURIComponent(
     `Olá, Dr. Gabriel. Li o artigo "${meta.title}" e gostaria de analisar meu caso.`
@@ -146,7 +176,7 @@ function renderArticle({ meta, htmlBody }) {
   <link rel="stylesheet" href="/assets/css/cro-pages.css">
   <link rel="stylesheet" href="/assets/css/blog.css">
 
-  <script type="application/ld+json">${articleSchema}</script>
+  <script type="application/ld+json">${escapeJsonLd(articleSchema)}</script>
   <script>window.dataLayer = window.dataLayer || []; function gtag() { dataLayer.push(arguments); } gtag('js', new Date()); gtag('config', 'AW-18128635569'); gtag('config', 'G-67LWWXKZ9B');</script>
   <script src="/assets/js/analytics-loader.js" defer></script>
 </head>
@@ -246,36 +276,46 @@ function renderArticle({ meta, htmlBody }) {
 
 if (!fs.existsSync(CONTENT_DIR)) fs.mkdirSync(CONTENT_DIR, { recursive: true });
 
-const files = fs
-  .readdirSync(CONTENT_DIR)
-  .filter((f) => f.endsWith('.md') && !f.startsWith('_'));
+const files = fs.readdirSync(CONTENT_DIR).filter((file) => file.endsWith('.md') && !file.startsWith('_')).sort();
+const approvedPosts = [];
+const seenSlugs = new Set();
 
-if (files.length === 0) {
-  console.log('Nenhum arquivo .md (sem prefixo "_") encontrado em content/blog/.');
-} else {
-  const generatedCards = [];
-  files.forEach((file) => {
-    const parsed = parseMarkdown(fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8'));
-    const outDir = path.join(BLOG_DIR, parsed.meta.slug);
-    fs.mkdirSync(outDir, { recursive: true });
-    fs.writeFileSync(path.join(outDir, 'index.html'), renderArticle(parsed), 'utf8');
-    generatedCards.push(renderCard(parsed));
-    console.log(`Gerado: blog/${parsed.meta.slug}/index.html`);
-  });
+for (const file of files) {
+  const parsed = parseMarkdown(fs.readFileSync(path.join(CONTENT_DIR, file), 'utf8'));
+  const status = String(parsed.meta.status || 'published').toLowerCase();
+  if (status !== 'published') {
+    console.log(`Ignorado (${status}): content/blog/${file}`);
+    continue;
+  }
+  if (seenSlugs.has(parsed.meta.slug)) throw new Error(`Slug duplicado em content/blog: ${parsed.meta.slug}`);
+  seenSlugs.add(parsed.meta.slug);
+  approvedPosts.push({ file, parsed });
+}
 
-  if (fs.existsSync(BLOG_INDEX)) {
-    const indexHtml = fs.readFileSync(BLOG_INDEX, 'utf8');
-    const block = `<!-- BLOG_GENERATED_CARDS_START -->\n${generatedCards.join('\n')}\n        <!-- BLOG_GENERATED_CARDS_END -->`;
-    let updatedIndex = indexHtml;
-    if (/<!-- BLOG_GENERATED_CARDS_START -->[\s\S]*?<!-- BLOG_GENERATED_CARDS_END -->/.test(indexHtml)) {
-      updatedIndex = indexHtml.replace(
-        /<!-- BLOG_GENERATED_CARDS_START -->[\s\S]*?<!-- BLOG_GENERATED_CARDS_END -->/,
-        block
-      );
-    } else if (indexHtml.includes('<!-- BLOG_GENERATED_CARDS -->')) {
-      updatedIndex = indexHtml.replace('<!-- BLOG_GENERATED_CARDS -->', block);
-    }
-    fs.writeFileSync(BLOG_INDEX, updatedIndex, 'utf8');
-    console.log('Atualizado: blog/index.html');
+const generatedCards = [];
+for (const { file, parsed } of approvedPosts) {
+  const outDir = path.join(BLOG_DIR, parsed.meta.slug);
+  fs.mkdirSync(outDir, { recursive: true });
+  fs.writeFileSync(path.join(outDir, 'index.html'), renderArticle(parsed), 'utf8');
+  generatedCards.push(renderCard(parsed));
+  console.log(`Gerado: blog/${parsed.meta.slug}/index.html`);
+}
+
+const HOME_INDEX = path.join(__dirname, '..', 'index.html');
+for (const [filePath, startMarker, endMarker] of [
+  [BLOG_INDEX, 'BLOG_GMN_CARDS_START', 'BLOG_GMN_CARDS_END'],
+  [HOME_INDEX, 'BLOG_GMN_HOME_CARDS_START', 'BLOG_GMN_HOME_CARDS_END'],
+]) {
+  if (!fs.existsSync(filePath)) {
+    console.warn(`[AVISO] Arquivo de índice ausente: ${path.relative(path.join(__dirname, '..'), filePath)}`);
+    continue;
+  }
+  const indexHtml = fs.readFileSync(filePath, 'utf8');
+  const updatedHtml = replaceGeneratedCards(indexHtml, startMarker, endMarker, generatedCards);
+  if (updatedHtml !== indexHtml) {
+    fs.writeFileSync(filePath, updatedHtml, 'utf8');
+    console.log(`Cards atualizados: ${path.relative(path.join(__dirname, '..'), filePath)}`);
   }
 }
+
+console.log(`[CONCLUÍDO] ${approvedPosts.length} artigo(s) aprovado(s); rascunhos não foram publicados.`);

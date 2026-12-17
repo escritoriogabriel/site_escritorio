@@ -1681,3 +1681,20 @@ body.cro-page {
  color: #526273;
  font-size: .92rem;
 }
+
+
+/* Papéis tipográficos aplicados de forma consistente às páginas institucionais e ao blog. */
+body.cro-page :is(h1, h2, h3, h4, h5, h6) {
+ font-family: var(--cro-font-serif);
+ font-weight: 700;
+}
+
+body.cro-page :is(.cro-eyebrow, .cro-button, .cro-nav a, .cro-blog-badge, .cro-blog-filter, .cro-blog-all-link, .cro-blog-card-cta, .blog-badge, .blog-sidebar-tag, .blog-filter-btn) {
+ font-family: var(--cro-font-ui);
+}
+
+body.cro-page :is(a, button):focus-visible,
+body.blog-page :is(a, button):focus-visible {
+ outline: 3px solid #b48a36;
+ outline-offset: 3px;
+}

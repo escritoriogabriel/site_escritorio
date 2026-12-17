@@ -598,3 +598,382 @@ body.blog-page .blog-card h2 a:hover {
     border-radius: 8px;
   }
 }
+
+/* Sistema editorial compartilhado — homepage, índice e artigos */
+body.blog-page {
+  font-family: var(--cro-font-sans, "Supreme", Arial, sans-serif);
+}
+
+body.blog-page .blog-hero h1,
+body.blog-page .blog-article h2,
+body.blog-page .blog-article h3,
+body.blog-page .blog-sidebar-card h2,
+body.blog-page .blog-sidebar-card h3,
+body.cro-page .cro-blog-card h3 {
+  font-family: var(--cro-font-serif, "Zodiak", Georgia, serif);
+  font-weight: 700;
+}
+
+.blog-badge,
+.blog-sidebar-tag,
+.blog-meta,
+.blog-breadcrumb,
+.blog-filter-btn {
+  font-family: var(--cro-font-ui, "General Sans", Arial, sans-serif);
+}
+
+/* Índice: uma coluna no celular, duas no tablet e três no desktop. */
+.blog-index-page .cro-blog-home {
+  padding-block: clamp(1.75rem, 4vw, 3.25rem);
+}
+
+.blog-index-page .cro-blog-home .cro-blog-header {
+  margin-bottom: 1.25rem;
+}
+
+.blog-index-page .cro-blog-filters {
+  max-width: 100%;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
+  padding: 0.2rem 0.15rem 0.5rem;
+}
+
+.blog-index-page .cro-blog-filter {
+  min-height: 44px;
+  padding-inline: 0.9rem;
+  font-size: 0.84rem;
+}
+
+.blog-index-page .cro-blog-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: stretch;
+  gap: 1rem;
+}
+
+.blog-index-page .cro-blog-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #e7e2d6;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 5px 18px rgba(8, 23, 37, 0.055);
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.blog-index-page .cro-blog-card:hover {
+  transform: translateY(-2px);
+  border-color: #c7a45b;
+  box-shadow: 0 12px 28px rgba(8, 23, 37, 0.1);
+}
+
+.blog-index-page .cro-blog-card-link {
+  display: flex;
+  height: 100%;
+  flex-direction: column;
+  color: inherit;
+  text-decoration: none;
+}
+
+.blog-index-page .cro-blog-card-link:focus-visible,
+.home-page .cro-blog-grid:focus-visible {
+  outline: 3px solid #9b762d;
+  outline-offset: 3px;
+}
+
+.blog-index-page .cro-blog-card-media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #e8edf1;
+}
+
+.blog-index-page .cro-blog-card-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.blog-index-page .cro-blog-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 0.65rem;
+  padding: 1rem;
+}
+
+.blog-index-page .cro-blog-card-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.blog-index-page .cro-blog-badge {
+  max-width: 100%;
+  min-height: 28px;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: #f4ead4;
+  color: #614919;
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.035em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.blog-index-page .cro-blog-reading {
+  margin-left: auto;
+  color: #526273;
+  font: 500 0.78rem/1.3 var(--cro-font-ui, "General Sans", Arial, sans-serif);
+  white-space: nowrap;
+}
+
+.blog-index-page .cro-blog-card h3 {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: #10243a;
+  font-size: clamp(1.05rem, 1.5vw, 1.2rem);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.blog-index-page .cro-blog-card p {
+  display: -webkit-box;
+  overflow: hidden;
+  margin: 0;
+  color: #526273;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+}
+
+.blog-index-page .cro-blog-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  margin-top: auto;
+  padding-top: 0.45rem;
+  border-top: 1px solid #ede9e0;
+  color: #10243a;
+  font-size: 0.83rem;
+  font-weight: 600;
+}
+
+.blog-index-page .cro-blog-card[hidden] {
+  display: none !important;
+}
+
+/* Homepage: uma fileira rolável de cards compactos; o arquivo completo fica em /blog/. */
+.home-page #artigos-home {
+  max-height: 60vh;
+  max-height: 60svh;
+  padding-block: clamp(0.6rem, 2vh, 1.15rem);
+}
+
+.home-page #artigos-home > .cro-container {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.home-page #artigos-home .cro-blog-header {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 0.5rem 1rem;
+  margin: 0;
+}
+
+.home-page #artigos-home .cro-blog-header-copy {
+  max-width: none;
+}
+
+.home-page #artigos-home .cro-blog-header .cro-eyebrow,
+.home-page #artigos-home .cro-blog-header-copy > p:not(.cro-eyebrow) {
+  display: none;
+}
+
+.home-page #artigos-home .cro-blog-header h2 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2vw, 1.65rem);
+  line-height: 1.2;
+}
+
+.home-page #artigos-home .cro-blog-toolbar {
+  width: auto;
+  padding: 0;
+}
+
+.home-page #artigos-home .cro-blog-all-link {
+  min-height: 44px;
+  font-size: 0.82rem;
+}
+
+.home-page #artigos-home .cro-blog-grid {
+  grid-auto-columns: clamp(250px, 30vw, 360px);
+  grid-auto-flow: column;
+  grid-template-columns: none;
+  gap: 0.75rem;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-inline: contain;
+  scroll-padding-inline: 0.25rem;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: #9b8a69 transparent;
+  scrollbar-width: thin;
+  padding: 0.2rem 0.2rem 0.55rem;
+}
+
+.home-page #artigos-home .cro-blog-card {
+  scroll-snap-align: start;
+}
+
+.home-page #artigos-home .cro-blog-card-media {
+  aspect-ratio: 16 / 8;
+}
+
+.home-page #artigos-home .cro-blog-card-body {
+  gap: 0.45rem;
+  padding: 0.75rem 0.9rem 0.85rem;
+}
+
+.home-page #artigos-home .cro-blog-card p {
+  -webkit-line-clamp: 1;
+}
+
+.home-page #artigos-home .cro-blog-card-cta {
+  min-height: 38px;
+  padding-top: 0.25rem;
+}
+
+@media (min-width: 640px) {
+  .blog-index-page .cro-blog-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .blog-index-page .cro-blog-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.4rem;
+  }
+}
+
+@media (max-width: 639px) {
+  .blog-index-page .cro-blog-home .cro-blog-header {
+    align-items: flex-start;
+  }
+
+  .blog-index-page .cro-blog-home .cro-blog-toolbar {
+    align-items: flex-start;
+  }
+
+  .home-page #artigos-home {
+    padding-block: 0.5rem;
+  }
+
+  .home-page #artigos-home > .cro-container {
+    gap: 0.25rem;
+  }
+
+  .home-page #artigos-home .cro-blog-header h2 {
+    font-size: 1.15rem;
+  }
+
+  .home-page #artigos-home .cro-blog-toolbar {
+    align-self: flex-end;
+  }
+
+  .home-page #artigos-home .cro-blog-all-link {
+    min-height: 44px;
+    font-size: 0.76rem;
+  }
+
+  .home-page #artigos-home .cro-blog-grid {
+    grid-auto-columns: minmax(72vw, 72vw);
+    gap: 0.65rem;
+  }
+
+  .home-page #artigos-home .cro-blog-card-body {
+    gap: 0.35rem;
+    padding: 0.65rem 0.75rem 0.7rem;
+  }
+
+  .home-page #artigos-home .cro-blog-badge {
+    min-height: 24px;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.66rem;
+  }
+
+  .home-page #artigos-home .cro-blog-reading {
+    font-size: 0.72rem;
+  }
+
+  .home-page #artigos-home .cro-blog-card h3 {
+    font-size: 1rem;
+  }
+
+  .home-page #artigos-home .cro-blog-card p {
+    font-size: 0.8rem;
+    -webkit-line-clamp: 1;
+  }
+
+  .home-page #artigos-home .cro-blog-card-cta {
+    min-height: 36px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (max-height: 800px) {
+  .home-page #artigos-home {
+    padding-block: 0.35rem;
+  }
+
+  .home-page #artigos-home .cro-blog-header h2 {
+    font-size: 1.08rem;
+  }
+
+  .home-page #artigos-home .cro-blog-card-media {
+    aspect-ratio: 16 / 8;
+  }
+
+  .home-page #artigos-home .cro-blog-card-body {
+    gap: 0.35rem;
+    padding: 0.5rem 0.65rem 0.55rem;
+  }
+
+  .home-page #artigos-home .cro-blog-card h3 {
+    font-size: 0.98rem;
+    line-height: 1.2;
+    -webkit-line-clamp: 2;
+  }
+
+  .home-page #artigos-home .cro-blog-card-cta {
+    min-height: 34px;
+  }
+
+  .home-page #artigos-home .cro-blog-card p {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cro-blog-home .cro-blog-card,
+  .cro-blog-home .cro-blog-card-media img {
+    transition: none;
+  }
+
+  .home-page #artigos-home .cro-blog-grid {
+    scroll-behavior: auto;
+  }
+}
