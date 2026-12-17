@@ -117,8 +117,12 @@ async function fetchGoogleLocalPosts() {
   const locationId = process.env.GOOGLE_BUSINESS_LOCATION_ID;
   if (!accountId || !locationId) throw new Error('Defina GOOGLE_BUSINESS_ACCOUNT_ID e GOOGLE_BUSINESS_LOCATION_ID para o perfil autorizado.');
 
+  if (!/^\d+$/.test(accountId) || !/^\d+$/.test(locationId)) {
+    throw new Error('GOOGLE_BUSINESS_ACCOUNT_ID e GOOGLE_BUSINESS_LOCATION_ID devem conter apenas IDs numéricos, sem os prefixos accounts/ ou locations/.');
+  }
+
   const accessToken = await getAccessToken();
-  const parent = `accounts/${encodeURIComponent(accountId)}/locations/${encodeURIComponent(locationId)}`;
+  const parent = `accounts/${accountId}/locations/${locationId}`;
   const posts = [];
   let pageToken = '';
   let pageCount = 0;
