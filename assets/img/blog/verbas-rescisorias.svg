@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#081725"/>
+      <stop offset="100%" stop-color="#153754"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#bg4)"/>
+  <g fill="none" stroke="#C7A45B">
+    <rect x="440" y="105" width="250" height="290" rx="14" stroke-opacity="0.45" stroke-width="1.5" fill="#FFFFFF" fill-opacity="0.04"/>
+    <line x1="475" y1="160" x2="610" y2="160" stroke="#DFC486" stroke-width="3" stroke-linecap="round"/>
+    <line x1="475" y1="205" x2="650" y2="205" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
+    <line x1="475" y1="240" x2="635" y2="240" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
+    <line x1="475" y1="275" x2="590" y2="275" stroke="#FFFFFF" stroke-opacity="0.28" stroke-width="2" stroke-linecap="round"/>
+    <rect x="475" y="318" width="175" height="36" rx="8" fill="#C7A45B" fill-opacity="0.2" stroke="#DFC486" stroke-width="1.5"/>
+  </g>
+  <g stroke="#DFC486" stroke-opacity="0.3" fill="none" stroke-width="1.5">
+    <circle cx="215" cy="250" r="115"/>
+    <path d="M165 250 H265 M215 200 V300" stroke-opacity="0.45"/>
+  </g>
+</svg>

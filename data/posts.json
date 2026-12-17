@@ -1,0 +1,67 @@
+[
+  {
+    "slug": "direito-do-trabalho-banco-de-horas",
+    "url": "/blog/direito-do-trabalho-banco-de-horas.html",
+    "area": "Direito do Trabalho",
+    "category": "trabalhista",
+    "readingTime": "3 min",
+    "date": "2026-12-12",
+    "dateFormatted": "12 dez. 2026",
+    "title": "Banco de horas inválido pode obrigar a empresa a pagar horas extras",
+    "excerpt": "Sem acordo formal ou controle transparente de saldo, a compensação perde validade e o tempo excedente vira hora extra.",
+    "cover": "assets/img/blog/banco-de-horas.svg",
+    "coverAlt": "Ilustração editorial sobre controle de jornada e banco de horas no Direito do Trabalho"
+  },
+  {
+    "slug": "direito-administrativo-concurso-publico-eliminacao",
+    "url": "/blog/direito-administrativo-concurso-publico-eliminacao.html",
+    "area": "Direito Administrativo",
+    "category": "administrativo",
+    "readingTime": "4 min",
+    "date": "2026-12-13",
+    "dateFormatted": "13 dez. 2026",
+    "title": "Eliminação em concurso público por erro na análise de documentos pode ser revista",
+    "excerpt": "Quando a banca ignora documento válido previsto no edital ou age sem motivação objetiva, cabe revisão administrativa ou judicial.",
+    "cover": "assets/img/blog/concurso-publico.svg",
+    "coverAlt": "Ilustração editorial sobre edital e documentação em concursos públicos"
+  },
+  {
+    "slug": "direito-de-familia-guarda-compartilhada",
+    "url": "/blog/direito-de-familia-guarda-compartilhada.html",
+    "area": "Direito de Família",
+    "category": "familia",
+    "readingTime": "3 min",
+    "date": "2026-12-14",
+    "dateFormatted": "14 dez. 2026",
+    "title": "Guarda compartilhada não significa divisão exata de dias na semana",
+    "excerpt": "O foco está nas decisões conjuntas sobre a vida do filho e em uma rotina equilibrada, sem confundir guarda com pensão.",
+    "cover": "assets/img/blog/guarda-compartilhada.svg",
+    "coverAlt": "Ilustração editorial sobre guarda compartilhada e convivência familiar"
+  },
+  {
+    "slug": "direito-do-trabalho-verbas-rescisorias",
+    "url": "/blog/direito-do-trabalho-verbas-rescisorias.html",
+    "area": "Direito do Trabalho",
+    "category": "trabalhista",
+    "readingTime": "3 min",
+    "date": "2026-12-15",
+    "dateFormatted": "15 dez. 2026",
+    "title": "Demissão sem registro ou atraso na rescisão gera direitos específicos ao trabalhador",
+    "excerpt": "Mensagens, comprovantes de pagamento e rotina comprovam o vínculo e permitem cobrar verbas e multa por atraso.",
+    "cover": "assets/img/blog/verbas-rescisorias.svg",
+    "coverAlt": "Ilustração editorial sobre verbas rescisórias e registro em carteira"
+  },
+  {
+    "slug": "direito-civil-contratos-inadimplemento",
+    "url": "/blog/direito-civil-contratos-inadimplemento.html",
+    "area": "Direito Civil",
+    "category": "contratos",
+    "readingTime": "3 min",
+    "date": "2026-12-16",
+    "dateFormatted": "16 dez. 2026",
+    "title": "Contrato descumprido exige notificação e análise antes de qualquer medida",
+    "excerpt": "Reunir o instrumento assinado, comprovantes e comunicações evita perda de provas e fortalece a cobrança ou rescisão.",
+    "cover": "assets/img/blog/contratos-inadimplemento.svg",
+    "coverAlt": "Ilustração editorial sobre análise e cumprimento de contratos"
+  }
+]
