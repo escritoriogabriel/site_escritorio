@@ -6,20 +6,18 @@ Site institucional estático publicado no GitHub Pages, com páginas orientadas 
 
 A página inicial apresenta as áreas de atuação por situações concretas. As páginas de área funcionam como landing pages independentes, com H1 orientado à intenção, problemas atendidos, forma de atuação, FAQ, informações úteis e CTAs para WhatsApp.
 
-A arquitetura atual inclui as páginas institucionais `/sobre` e `/contato`; a página canônica de Direito do Trabalho para trabalhadores em `/trabalhista`; a página empresarial em `/trabalhista-empresa`; o hub de Direito de Família em `/familia`; e as páginas específicas `/divorcio`, `/pensao-alimenticia` e `/inventario`. Também estão disponíveis `/criminal`, `/servidores-publicos`, `/concurso` e `/licitacoes`.
+A arquitetura atual inclui as páginas institucionais `/sobre` e `/contato`; as páginas canônicas de áreas ficam como arquivos HTML na raiz, incluindo `/trabalhista.html`, `/trabalhista-empresa.html`, `/familia.html`, `/divorcio.html`, `/pensao-alimenticia.html`, `/inventario.html`, `/criminal.html`, `/servidores-publicos.html`, `/concurso.html`, `/licitacoes.html` e `/atraso-imovel.html`.
 
-A URL `/novo` permanece como variante de campanha do Direito do Trabalho, com `noindex,follow` e canonical para `/trabalhista`, evitando competição entre páginas com a mesma intenção. Os arquivos `/busca-e-apreensao` e `/contrato` foram convertidos em redirecionamentos informativos para `/contato` até que exista conteúdo específico para essas intenções.
+A URL `/novo` permanece como variante de campanha do Direito do Trabalho, com `noindex,follow` e canonical para `/trabalhista`, evitando competição entre páginas com a mesma intenção. Os arquivos `/busca-e-apreensao.html` e `/contrato.html` permanecem como redirecionamentos informativos para `/contato`; as pastas antigas com `index.html` contêm apenas stubs de compatibilidade para preservar links já publicados.
 
 ## Estrutura principal
 
 - `index.html`: página inicial e entrada por problemas.
 - `/sobre`: metodologia, autoridade e forma de trabalho.
 - `/contato`: canais, fluxo pós-contato e canais diretos de atendimento.
-- `/trabalhista`: direitos trabalhistas para trabalhadores.
-- `/trabalhista-empresa`: prevenção, defesa e orientação para empresas.
-- `/familia`: hub de Direito de Família.
-- `/divorcio`, `/pensao-alimenticia` e `/inventario`: landing pages específicas de Família.
-- `/criminal`, `/servidores-publicos`, `/concurso` e `/licitacoes`: landing pages específicas por intenção.
+- `*.html` na raiz: páginas de áreas de atuação, com edição direta e links simples.
+- `/<area>/index.html`: redirecionamentos de compatibilidade para os novos arquivos `.html`.
+- `/blog/`: índice e artigos editoriais do site.
 - `assets/css/cro-pages.css`: identidade visual e comportamento responsivo compartilhados.
 - `assets/js/landing-pages.js`: cabeçalho, menu mobile acessível, FAQ e rastreamento de conversões.
 - `assets/img/`: imagens usadas nas páginas públicas.
@@ -33,7 +31,7 @@ A comunicação é informativa e responsável. O site evita promessa de resultad
 
 ## Blog e tipografia
 
-Os títulos usam Zodiak Bold, o texto corrido usa Supreme Regular e elementos de interface/badges usam General Sans. As fontes são carregadas por `assets/css/fonts.css`. O índice do blog e as páginas de artigo compartilham `assets/css/blog.css`; a prévia na página inicial é horizontal, acessível por teclado e limitada a até 60svh.
+Os títulos usam a família serifada institucional e o texto corrido usa a família sans-serif carregada em `assets/css/fonts.css`. O índice do blog e as páginas de artigo compartilham `assets/css/blog.css`; a seção editorial da página inicial usa grid responsivo e cards sem badges decorativas.
 
 ## Importação de publicações do Google Business Profile
 
