@@ -184,7 +184,7 @@ body.cro-page textarea {
 .cro-hero {
  position: relative;
  overflow: hidden;
- padding: clamp(4.5rem, 8vw, 7rem) 0 clamp(4.25rem, 8vw, 6.5rem);
+ padding: 25px 0px 4% 0px;
  background: linear-gradient(135deg, #081725 0%, #10243a 68%, #173b5a 100%);
  color: #fff;
 }
@@ -423,11 +423,12 @@ body.cro-page textarea {
 }
 
 .cro-section {
- padding: clamp(3.25rem, 4.5vw, 5.5rem) 0;
+ padding: 35px 0px 35px 0px;
 }
 
 .cro-section--mist {
  background: #f6f5f2;
+ 
 }
 
 .cro-section--navy {
@@ -546,7 +547,7 @@ body.cro-page textarea {
  gap: 1rem;
  margin-top: 1.25rem;
  padding: 1rem 1.1rem;
- border-left: 3px solid #c97832;
+ border-left: 3px solid #c9323b;
  border-top: 1px solid var(--cro-line);
  border-right: 1px solid var(--cro-line);
  border-bottom: 1px solid var(--cro-line);
@@ -1219,6 +1220,7 @@ body.cro-page {
  justify-content: space-between;
  gap: 1.25rem 2rem;
  margin-bottom: 1.75rem;
+ padding-top 35px;
 }
 
 .cro-blog-header-copy {
