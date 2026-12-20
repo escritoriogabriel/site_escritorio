@@ -1,0 +1,1274 @@
+From 3d7bc6ec494195915310689a1a5f313d9d6143e4 Mon Sep 17 00:00:00 2001
+From: =?UTF-8?q?Gabriel=20Corr=C3=AAa?= <escritorio.gabrielcorrea@gmail.com>
+Date: Thu, 17 Dec 2026 23:32:32 +0000
+Subject: [PATCH] feat(areas): adiciona secao de atuacao abaixo do hero,
+ completa FAQ visivel, head e ajustes de CSS responsivo
+
+---
+ assets/css/areas-redesign.css | 238 ++++++++++++++++++++++++++++++++++
+ atraso-imovel.html            |  25 ++++
+ concurso.html                 |  75 ++++++++++-
+ criminal.html                 |  75 ++++++++++-
+ divorcio.html                 |  73 +++++++++++
+ familia.html                  |  75 ++++++++++-
+ inventario.html               |  73 +++++++++++
+ licitacoes.html               |  75 ++++++++++-
+ pensao-alimenticia.html       |  73 +++++++++++
+ servidores-publicos.html      |  73 +++++++++++
+ trabalhista-empresa.html      |  73 +++++++++++
+ trabalhista.html              |  25 ++++
+ 12 files changed, 949 insertions(+), 4 deletions(-)
+
+diff --git a/assets/css/areas-redesign.css b/assets/css/areas-redesign.css
+index 8993c36..e7d4fb8 100644
+--- a/assets/css/areas-redesign.css
++++ b/assets/css/areas-redesign.css
+@@ -1737,3 +1737,241 @@ h1, h2, .hero-note h2, .situation strong, .process-list strong, .authority h2, .
+   .hero h1 { font-size: 38px; }
+   .section-related .section-heading h2 { font-size: 29px; }
+ }
++
++/* ==========================================================
++   Seção "Atuação na área" (logo abaixo do hero)
++   ========================================================== */
++.section-atuacao {
++  background: #fff;
++  border-bottom: 1px solid var(--line);
++  scroll-margin-top: 1rem;
++}
++
++.atuacao-grid {
++  display: grid;
++  grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr);
++  gap: clamp(2rem, 6vw, 4.5rem);
++  align-items: start;
++}
++
++.atuacao-copy h2 {
++  max-width: 22ch;
++  margin-bottom: 1.1rem;
++  font-size: clamp(1.7rem, 3.2vw, 2.5rem);
++}
++
++.atuacao-copy p:not(.eyebrow) {
++  max-width: 62ch;
++  margin: 0;
++  color: var(--muted);
++  font-size: clamp(1rem, 1.4vw, 1.08rem);
++  line-height: 1.75;
++}
++
++.atuacao-method {
++  padding: clamp(1.25rem, 3vw, 2rem);
++  border: 1px solid var(--line);
++  border-radius: 14px;
++  background: var(--paper);
++  box-shadow: 0 14px 34px rgba(8, 23, 37, .06);
++}
++
++.atuacao-method-label {
++  margin: 0 0 .6rem;
++  color: var(--gold);
++  font-size: .72rem;
++  font-weight: 800;
++  letter-spacing: .14em;
++  text-transform: uppercase;
++}
++
++.atuacao-steps {
++  margin: 0;
++  padding: 0;
++  list-style: none;
++}
++
++.atuacao-steps li {
++  display: grid;
++  grid-template-columns: 2.4rem minmax(0, 1fr);
++  gap: .9rem;
++  padding: 1.05rem 0;
++  border-top: 1px solid var(--line);
++}
++
++.atuacao-steps li:first-child {
++  border-top: 0;
++  padding-top: .6rem;
++}
++
++.atuacao-steps li:last-child {
++  padding-bottom: .2rem;
++}
++
++.atuacao-steps p {
++  margin: 0;
++  color: var(--ink);
++  font-size: .95rem;
++  line-height: 1.6;
++}
++
++.atuacao-step-number {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  width: 2.1rem;
++  height: 2.1rem;
++  border-radius: 50%;
++  background: var(--gold-soft);
++  color: var(--gold);
++  font-size: .78rem;
++  font-weight: 800;
++}
++
++/* ==========================================================
++   Ajustes gerais de CSS e responsividade
++   ========================================================== */
++html {
++  -webkit-text-size-adjust: 100%;
++  text-size-adjust: 100%;
++  scroll-padding-top: 1rem;
++}
++
++img,
++svg {
++  max-width: 100%;
++  height: auto;
++}
++
++.accent {
++  color: var(--gold);
++}
++
++.contact-card-copy strong,
++.contact-card-copy small,
++.contact-card-copy em {
++  overflow-wrap: anywhere;
++}
++
++.final-cta h2,
++.faq-contact h2,
++.related-card h3,
++.situation strong {
++  overflow-wrap: break-word;
++  hyphens: auto;
++}
++
++summary {
++  min-height: 44px;
++  align-items: center;
++}
++
++summary::-webkit-details-marker {
++  display: none;
++}
++
++summary:focus-visible,
++.related-card:focus-visible,
++.situation:focus-visible,
++.site-header nav a:focus-visible,
++.contact-card:focus-visible,
++.light-link:focus-visible {
++  outline: 3px solid var(--gold);
++  outline-offset: 3px;
++  border-radius: 6px;
++}
++
++.faq-contact details p {
++  line-height: 1.65;
++}
++
++@media (max-width: 1024px) {
++  .shell {
++    width: min(100% - 40px, 1120px);
++  }
++
++  .related-grid {
++    grid-template-columns: repeat(2, minmax(0, 1fr));
++  }
++
++  .process-list {
++    grid-template-columns: 1fr;
++  }
++}
++
++@media (max-width: 820px) {
++  .atuacao-grid {
++    grid-template-columns: 1fr;
++    gap: 1.75rem;
++  }
++
++  .atuacao-copy h2 {
++    max-width: none;
++  }
++
++  /* a barra fixa de WhatsApp não pode cobrir o rodapé */
++  body {
++    padding-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
++  }
++
++  .mobile-cta {
++    padding-bottom: calc(10px + env(safe-area-inset-bottom, 0px));
++  }
++
++  .related-grid {
++    grid-template-columns: 1fr;
++  }
++
++  .topline {
++    flex-wrap: wrap;
++    row-gap: 2px;
++  }
++
++  .site-header nav {
++    gap: 14px;
++  }
++
++  .actions {
++    flex-wrap: wrap;
++  }
++
++  .actions .cro-button,
++  .actions .button {
++    width: 100%;
++  }
++}
++
++@media (max-width: 430px) {
++  .shell {
++    width: min(100% - 28px, 1120px);
++  }
++
++  .atuacao-copy h2 {
++    font-size: 1.6rem;
++  }
++
++  .atuacao-steps li {
++    grid-template-columns: 2rem minmax(0, 1fr);
++    gap: .7rem;
++  }
++
++  .atuacao-step-number {
++    width: 1.9rem;
++    height: 1.9rem;
++  }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  html {
++    scroll-behavior: auto;
++  }
++
++  .related-card,
++  .situation {
++    transition: none;
++  }
++
++  .related-card:hover {
++    transform: none;
++  }
++}
+diff --git a/atraso-imovel.html b/atraso-imovel.html
+index 2969f5c..d548fe4 100644
+--- a/atraso-imovel.html
++++ b/atraso-imovel.html
+@@ -11,6 +11,18 @@
+ <link href="/assets/css/fonts.css" rel="stylesheet"/>
+ <link href="/assets/css/icons.css" rel="stylesheet"/>
+ <link href="/assets/css/areas-redesign.css" rel="stylesheet"/>
++<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
++<link href="/assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
++<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
++<link href="/site.webmanifest" rel="manifest"/>
++<meta content="#081725" name="theme-color"/>
++<meta content="website" property="og:type"/>
++<meta content="pt_BR" property="og:locale"/>
++<meta content="Gabriel Corrêa Advocacia" property="og:site_name"/>
++<meta content="https://www.gabrielcorrea.adv.br/atraso-imovel.html" property="og:url"/>
++<meta content="https://www.gabrielcorrea.adv.br/assets/img/logo.png" property="og:image"/>
++<meta content="summary_large_image" name="twitter:card"/>
++
+ <meta content="Advogado para Atraso na Entrega de Imóvel: prazo, distrato e indenização" property="og:title"/>
+ <meta content="Advogado para Atraso na Entrega de Imóvel: prazo, distrato e indenização" name="twitter:title"/>
+ <meta content="Comprou um imóvel na planta e a entrega atrasou? Entenda contrato, datas e documentos antes de decidir os próximos passos." property="og:description"/>
+@@ -81,6 +93,19 @@
+ </div>
+ </div>
+ 
++</div>
++</section>
++<section class="section section-atuacao" id="atuacao" aria-labelledby="atuacao-titulo">
++<div class="shell atuacao-grid">
++<div class="atuacao-copy">
++<p class="eyebrow">Atuação em Atraso na Entrega de Imóvel</p>
++<h2 id="atuacao-titulo">Reparação financeira e contratual quando a construtora descumpre o prazo de entrega</h2>
++<p>Mesmo considerando a cláusula de tolerância de 180 dias prevista em contrato, o atraso injustificado na entrega das chaves gera prejuízos concretos ao comprador, que muitas vezes paga aluguel enquanto arca com a correção do saldo devedor. A jurisprudência garante o direito a indenização pelo período de atraso, congelamento ou substituição de índices abusivos e, quando o comprador opta pelo distrato por culpa exclusiva da incorporadora, a restituição integral dos valores pagos.</p>
++</div>
++<div class="atuacao-method">
++<p class="atuacao-method-label">Como conduzo</p>
++<ol class="atuacao-steps"><li><span class="atuacao-step-number" aria-hidden="true">01</span><p>Auditoria do contrato de compra e venda, cronograma de obra, boletos pagos e evolução do saldo devedor.</p></li><li><span class="atuacao-step-number" aria-hidden="true">02</span><p>Cálculo detalhado dos aluguéis devidos pelo atraso, multas contratuais e eventual restituição integral.</p></li><li><span class="atuacao-step-number" aria-hidden="true">03</span><p>Ajuizamento de ação com pedido liminar para suspender cobranças indevidas e assegurar a indenização ao comprador.</p></li></ol>
++</div>
+ </div>
+ </section>
+ <section class="section section-situations" id="situacoes">
+diff --git a/concurso.html b/concurso.html
+index e6dbdf8..1ab22cd 100644
+--- a/concurso.html
++++ b/concurso.html
+@@ -11,6 +11,18 @@
+ <link href="/assets/css/fonts.css" rel="stylesheet"/>
+ <link href="/assets/css/icons.css" rel="stylesheet"/>
+ <link href="/assets/css/areas-redesign.css" rel="stylesheet"/>
++<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
++<link href="/assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
++<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
++<link href="/site.webmanifest" rel="manifest"/>
++<meta content="#081725" name="theme-color"/>
++<meta content="website" property="og:type"/>
++<meta content="pt_BR" property="og:locale"/>
++<meta content="Gabriel Corrêa Advocacia" property="og:site_name"/>
++<meta content="https://www.gabrielcorrea.adv.br/concurso.html" property="og:url"/>
++<meta content="https://www.gabrielcorrea.adv.br/assets/img/logo.png" property="og:image"/>
++<meta content="summary_large_image" name="twitter:card"/>
++
+ <meta content="Advogado para Concursos Públicos: recursos, cotas e nomeação" property="og:title"/>
+ <meta content="Advogado para Concursos Públicos: recursos, cotas e nomeação" name="twitter:title"/>
+ <meta content="Problema em concurso público? Entenda edital, eliminação, nota, cotas, documentos, recursos e nomeação." property="og:description"/>
+@@ -71,7 +83,7 @@
+        <span aria-hidden="true">
+ </span>
+ </p>
+-<h1>Defesa de direitos de candidatos em <span style="color: #c97832;">Concursos Públicos</span></h1>
++<h1>Defesa de direitos de candidatos em <span class="accent">Concursos Públicos</span></h1>
+ <p class="hero-lead">Edital, documentação, nota, cotas, eliminação ou nomeação: organizamos o caso para avaliar as medidas possíveis.</p>
+ <div class="actions">
+ <a class="cro-button cro-button--whatsapp" href="https://wa.me/5547988670233?text=Ol%C3%A1%21%20Quero%20falar%20sobre%20direito%20em%20concursos%20p%C3%BAblicos." rel="noopener noreferrer" target="_blank">
+@@ -81,6 +93,19 @@
+ </div>
+ </div>
+ 
++</div>
++</section>
++<section class="section section-atuacao" id="atuacao" aria-labelledby="atuacao-titulo">
++<div class="shell atuacao-grid">
++<div class="atuacao-copy">
++<p class="eyebrow">Atuação em Concursos Públicos</p>
++<h2 id="atuacao-titulo">Controle judicial de ilegalidades em editais, correções e etapas eliminatórias</h2>
++<p>A banca examinadora tem autonomia para avaliar mérito técnico, mas não tem liberdade para violar as regras do próprio edital, cobrar conteúdo não previsto, manter questões com erro grosseiro ou eliminar candidatos em exames médicos e psicotécnicos sem critérios objetivos. Em concursos públicos, o tempo joga contra o candidato: deixar o certame avançar sem medida liminar pode consolidar nomeações e dificultar a reserva de vaga.</p>
++</div>
++<div class="atuacao-method">
++<p class="atuacao-method-label">Como conduzo</p>
++<ol class="atuacao-steps"><li><span class="atuacao-step-number" aria-hidden="true">01</span><p>Confronto técnico imediato entre o edital, o espelho de correção ou laudo eliminatório e a jurisprudência consolidada.</p></li><li><span class="atuacao-step-number" aria-hidden="true">02</span><p>Elaboração de recurso administrativo fundamentado dentro do prazo curto da banca.</p></li><li><span class="atuacao-step-number" aria-hidden="true">03</span><p>Impetração de mandado de segurança ou ação anulatória com pedido de tutela de urgência para garantir a permanência nas fases seguintes.</p></li></ol>
++</div>
+ </div>
+ </section>
+ <section class="section section-situations" id="situacoes">
+@@ -218,6 +243,54 @@
+         Resultado, espelho, edital, recursos e comunicações da banca podem ser relevantes.
+        </p>
+ </details>
++<details>
++<summary>
++        Tive problema com cotas. O que pode ser analisado?
++       </summary>
++<p>
++        A decisão, os documentos, os critérios do edital e a comunicação da comissão precisam ser avaliados.
++       </p>
++</details>
++<details>
++<summary>
++        Não fui convocado. Posso questionar?
++       </summary>
++<p>
++        A análise depende da classificação, do edital, da validade do concurso, das convocações e dos fatos.
++       </p>
++</details>
++<details>
++<summary>
++        Perdi o prazo. Ainda existe alguma alternativa?
++       </summary>
++<p>
++        A existência de alternativa depende do prazo, do ato praticado e das circunstâncias do caso.
++       </p>
++</details>
++<details>
++<summary>
++        Posso falar com um advogado sem todos os documentos?
++       </summary>
++<p>
++        Sim. O primeiro contato ajuda a identificar o que deve ser reunido com prioridade.
++       </p>
++</details>
++<details>
++<summary>
++        O atendimento pode ser online?
++       </summary>
++<p>
++        Sim. O atendimento pode ser realizado online em todo o Brasil e, quando adequado, presencialmente em Balneário Camboriú.
++       </p>
++</details>
++<details>
++<summary>
++        A orientação garante minha aprovação ou nomeação?
++       </summary>
++<p>
++        Não. A atuação depende do edital, dos documentos, das provas e das decisões da banca ou da Administração.
++       </p>
++</details>
+ </div>
+ </div>
+ </section>
+diff --git a/criminal.html b/criminal.html
+index 193fed0..02d1e08 100644
+--- a/criminal.html
++++ b/criminal.html
+@@ -11,6 +11,18 @@
+ <link href="/assets/css/fonts.css" rel="stylesheet"/>
+ <link href="/assets/css/icons.css" rel="stylesheet"/>
+ <link href="/assets/css/areas-redesign.css" rel="stylesheet"/>
++<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
++<link href="/assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
++<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
++<link href="/site.webmanifest" rel="manifest"/>
++<meta content="#081725" name="theme-color"/>
++<meta content="website" property="og:type"/>
++<meta content="pt_BR" property="og:locale"/>
++<meta content="Gabriel Corrêa Advocacia" property="og:site_name"/>
++<meta content="https://www.gabrielcorrea.adv.br/criminal.html" property="og:url"/>
++<meta content="https://www.gabrielcorrea.adv.br/assets/img/logo.png" property="og:image"/>
++<meta content="summary_large_image" name="twitter:card"/>
++
+ <meta content="Advogado Criminalista: defesa técnica em intimação, inquérito e audiência" property="og:title"/>
+ <meta content="Advogado Criminalista: defesa técnica em intimação, inquérito e audiência" name="twitter:title"/>
+ <meta content="Orientação criminal para quem recebeu intimação, está sendo investigado, tem audiência ou responde a processo." property="og:description"/>
+@@ -71,7 +83,7 @@
+        <span aria-hidden="true">
+ </span>
+ </p>
+-<h1>Atuação ativa e estratégica na <span style="color: #c97832;">defesa criminal</span>.</h1>
++<h1>Atuação ativa e estratégica na <span class="accent">defesa criminal</span>.</h1>
+ <p class="hero-lead">Se você foi intimado, está sendo investigado ou responde a um processo, a análise começa pelos fatos e pelas provas disponíveis.</p>
+ <div class="actions">
+ <a class="cro-button cro-button--whatsapp" href="https://wa.me/5547988670233?text=Ol%C3%A1%21%20Quero%20falar%20sobre%20direito%20criminal." rel="noopener noreferrer" target="_blank">
+@@ -81,6 +93,19 @@
+ </div>
+ </div>
+ 
++</div>
++</section>
++<section class="section section-atuacao" id="atuacao" aria-labelledby="atuacao-titulo">
++<div class="shell atuacao-grid">
++<div class="atuacao-copy">
++<p class="eyebrow">Atuação em Direito Criminal</p>
++<h2 id="atuacao-titulo">Defesa penal técnica desde a investigação policial e urgências em flagrante</h2>
++<p>No processo penal, as primeiras horas após uma prisão em flagrante, intimação para depoimento ou notificação de medida protetiva moldam todo o rumo da acusação. Prestar declarações sem acesso integral aos autos ou deixar passar nulidades na abordagem e na cadeia de custódia das provas cria prejuízos difíceis de reverter depois. A defesa técnica existe para fiscalizar cada ato da investigação e garantir que nenhuma restrição de liberdade ocorra fora dos requisitos legais.</p>
++</div>
++<div class="atuacao-method">
++<p class="atuacao-method-label">Como conduzo</p>
++<ol class="atuacao-steps"><li><span class="atuacao-step-number" aria-hidden="true">01</span><p>Atendimento imediato em delegacia, audiência de custódia ou análise urgente de inquérito e medidas cautelares.</p></li><li><span class="atuacao-step-number" aria-hidden="true">02</span><p>Pedidos de liberdade provisória, revogação de prisão preventiva, habeas corpus ou revisão de medidas protetivas.</p></li><li><span class="atuacao-step-number" aria-hidden="true">03</span><p>Defesa processual completa com foco em nulidades probatórias, absolvição ou dosimetria justa da pena.</p></li></ol>
++</div>
+ </div>
+ </section>
+ <section class="section section-situations" id="situacoes">
+@@ -218,6 +243,54 @@
+         A decisão depende da intimação, do contexto e do que está sendo solicitado. Busque orientação antes de se manifestar quando houver dúvida.
+        </p>
+ </details>
++<details>
++<summary>
++        O que é um inquérito?
++       </summary>
++<p>
++        É uma fase de investigação que precisa ser compreendida conforme o órgão, os fatos, os documentos e as medidas adotadas.
++       </p>
++</details>
++<details>
++<summary>
++        Existe risco de prisão?
++       </summary>
++<p>
++        O risco e as medidas possíveis dependem dos fatos, da fase, das decisões e dos documentos do caso. Não é possível concluir sem análise individual.
++       </p>
++</details>
++<details>
++<summary>
++        Posso enviar a intimação pelo WhatsApp?
++       </summary>
++<p>
++        O primeiro contato pode ser feito pelo WhatsApp. A forma segura de envio e análise é orientada conforme a situação.
++       </p>
++</details>
++<details>
++<summary>
++        Preciso ter todos os documentos?
++       </summary>
++<p>
++        Não. A conversa inicial pode indicar quais documentos são prioritários.
++       </p>
++</details>
++<details>
++<summary>
++        O atendimento pode ser online?
++       </summary>
++<p>
++        Sim. O atendimento pode ser realizado online em todo o Brasil e, quando adequado, presencialmente em Balneário Camboriú.
++       </p>
++</details>
++<details>
++<summary>
++        A defesa garante absolvição ou outro resultado?
++       </summary>
++<p>
++        Não. A atuação depende de provas, fatos, prazos e decisões de terceiros. O objetivo é organizar uma defesa técnica e responsável.
++       </p>
++</details>
+ </div>
+ </div>
+ </section>
+diff --git a/divorcio.html b/divorcio.html
+index b5cc82d..7dbfb3e 100644
+--- a/divorcio.html
++++ b/divorcio.html
+@@ -11,6 +11,18 @@
+ <link href="/assets/css/fonts.css" rel="stylesheet"/>
+ <link href="/assets/css/icons.css" rel="stylesheet"/>
+ <link href="/assets/css/areas-redesign.css" rel="stylesheet"/>
++<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
++<link href="/assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
++<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
++<link href="/site.webmanifest" rel="manifest"/>
++<meta content="#081725" name="theme-color"/>
++<meta content="website" property="og:type"/>
++<meta content="pt_BR" property="og:locale"/>
++<meta content="Gabriel Corrêa Advocacia" property="og:site_name"/>
++<meta content="https://www.gabrielcorrea.adv.br/divorcio.html" property="og:url"/>
++<meta content="https://www.gabrielcorrea.adv.br/assets/img/logo.png" property="og:image"/>
++<meta content="summary_large_image" name="twitter:card"/>
++
+ <meta content="Advogado para Divórcio: orientação sobre guarda, bens e acordo" property="og:title"/>
+ <meta content="Advogado para Divórcio: orientação sobre guarda, bens e acordo" name="twitter:title"/>
+ <meta content="Orientação jurídica para divórcio, partilha, guarda e convivência. Organize documentos antes de agir." property="og:description"/>
+@@ -81,6 +93,19 @@
+ </div>
+ </div>
+ 
++</div>
++</section>
++<section class="section section-atuacao" id="atuacao" aria-labelledby="atuacao-titulo">
++<div class="shell atuacao-grid">
++<div class="atuacao-copy">
++<p class="eyebrow">Atuação em Divórcio</p>
++<h2 id="atuacao-titulo">Encerramento do vínculo conjugal com segurança na partilha e na rotina dos filhos</h2>
++<p>O divórcio não depende mais de justificativa nem da concordância do outro cônjuge para ser decretado, mas a forma como a partilha de bens, dívidas, imóveis financiados e empresas é estruturada define o patrimônio com o qual cada um seguirá adiante. Quando há consenso e ausência de filhos menores ou incapazes, o procedimento em cartório resolve a questão em poucos dias; quando há conflito ou ocultação de bens, a via judicial exige medidas imediatas de bloqueio e avaliação.</p>
++</div>
++<div class="atuacao-method">
++<p class="atuacao-method-label">Como conduzo</p>
++<ol class="atuacao-steps"><li><span class="atuacao-step-number" aria-hidden="true">01</span><p>Levantamento completo dos bens, dívidas, regime de casamento e eventuais participações societárias.</p></li><li><span class="atuacao-step-number" aria-hidden="true">02</span><p>Definição da via extrajudicial em tabelionato ou ajuizamento de divórcio litigioso com pedido liminar de decretação e bloqueio patrimonial.</p></li><li><span class="atuacao-step-number" aria-hidden="true">03</span><p>Formalização da partilha e averbação nos registros imobiliários para encerrar pendências fiscais e registrais.</p></li></ol>
++</div>
+ </div>
+ </section>
+ <section class="section section-situations" id="situacoes">
+@@ -207,6 +232,54 @@
+         A existência de conflito não impede a busca de orientação. O caminho depende dos pontos controvertidos e dos documentos.
+        </p>
+ </details>
++<details>
++<summary>
++        Preciso ter todos os documentos?
++       </summary>
++<p>
++        Não. A conversa inicial ajuda a identificar o que está disponível e o que ainda precisa ser reunido.
++       </p>
++</details>
++<details>
++<summary>
++        Como funciona a partilha?
++       </summary>
++<p>
++        A partilha depende do regime de bens, do patrimônio e das circunstâncias da relação.
++       </p>
++</details>
++<details>
++<summary>
++        Posso tratar divórcio, guarda e pensão juntos?
++       </summary>
++<p>
++        Os temas podem estar relacionados, mas cada um precisa ser analisado conforme seus fatos e documentos.
++       </p>
++</details>
++<details>
++<summary>
++        O atendimento pode ser online?
++       </summary>
++<p>
++        Sim. O atendimento pode ser realizado online em todo o Brasil e, quando adequado, presencialmente em Balneário Camboriú.
++       </p>
++</details>
++<details>
++<summary>
++        Quanto custa o atendimento?
++       </summary>
++<p>
++        O formato e os honorários dependem da complexidade, da urgência e do trabalho necessário.
++       </p>
++</details>
++<details>
++<summary>
++        O site substitui a análise do meu divórcio?
++       </summary>
++<p>
++        Não. O conteúdo é informativo e não substitui a análise individual da família e dos documentos.
++       </p>
++</details>
+ </div>
+ </div>
+ </section>
+diff --git a/familia.html b/familia.html
+index d1a59e0..4b60ebe 100644
+--- a/familia.html
++++ b/familia.html
+@@ -11,6 +11,18 @@
+ <link href="/assets/css/fonts.css" rel="stylesheet"/>
+ <link href="/assets/css/icons.css" rel="stylesheet"/>
+ <link href="/assets/css/areas-redesign.css" rel="stylesheet"/>
++<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
++<link href="/assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
++<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
++<link href="/site.webmanifest" rel="manifest"/>
++<meta content="#081725" name="theme-color"/>
++<meta content="website" property="og:type"/>
++<meta content="pt_BR" property="og:locale"/>
++<meta content="Gabriel Corrêa Advocacia" property="og:site_name"/>
++<meta content="https://www.gabrielcorrea.adv.br/familia.html" property="og:url"/>
++<meta content="https://www.gabrielcorrea.adv.br/assets/img/logo.png" property="og:image"/>
++<meta content="summary_large_image" name="twitter:card"/>
++
+ <meta content="Advogado de Família: guarda, pensão, divórcio e partilha" property="og:title"/>
+ <meta content="Advogado de Família: guarda, pensão, divórcio e partilha" name="twitter:title"/>
+ <meta content="Está enfrentando uma questão de família? Entenda caminhos para divórcio, guarda, pensão, convivência, partilha e inventário." property="og:description"/>
+@@ -71,7 +83,7 @@
+        <span aria-hidden="true">
+ </span>
+ </p>
+-<h1>Advocacia referência em <span style="color: #c97832;">direito de família</span>.</h1>
++<h1>Advocacia referência em <span class="accent">direito de família</span>.</h1>
+ <p class="hero-lead">Divórcio, guarda, pensão, convivência e partilha exigem clareza para que você consiga decidir com mais segurança.</p>
+ <div class="actions">
+ <a class="cro-button cro-button--whatsapp" href="https://wa.me/5547988670233?text=Ol%C3%A1%21%20Quero%20falar%20sobre%20direito%20de%20fam%C3%ADlia." rel="noopener noreferrer" target="_blank">
+@@ -81,6 +93,19 @@
+ </div>
+ </div>
+ 
++</div>
++</section>
++<section class="section section-atuacao" id="atuacao" aria-labelledby="atuacao-titulo">
++<div class="shell atuacao-grid">
++<div class="atuacao-copy">
++<p class="eyebrow">Atuação em Direito de Família</p>
++<h2 id="atuacao-titulo">Estruturação jurídica para decisões que envolvem filhos, convivência e patrimônio familiar</h2>
++<p>Conflitos familiares raramente se resolvem com decisões genéricas. A definição do regime de guarda, a rotina de convivência escolar e de férias, o reconhecimento ou dissolução de união estável e a proteção patrimonial exigem regras claras para evitar novos litígios a cada semestre. Um acordo mal redigido hoje gera descumprimentos e desgaste emocional contínuo amanhã.</p>
++</div>
++<div class="atuacao-method">
++<p class="atuacao-method-label">Como conduzo</p>
++<ol class="atuacao-steps"><li><span class="atuacao-step-number" aria-hidden="true">01</span><p>Mapeamento da rotina real da família, das necessidades dos filhos e da composição patrimonial.</p></li><li><span class="atuacao-step-number" aria-hidden="true">02</span><p>Condução de negociação direta para formalizar acordos objetivos e executáveis.</p></li><li><span class="atuacao-step-number" aria-hidden="true">03</span><p>Atuação judicial firme quando não há consenso, priorizando a estabilidade dos filhos e a transparência financeira entre as partes.</p></li></ol>
++</div>
+ </div>
+ </section>
+ <section class="section section-situations" id="situacoes">
+@@ -216,6 +241,54 @@
+         A necessidade depende da urgência, do conflito, dos direitos envolvidos e da possibilidade de solução consensual.
+        </p>
+ </details>
++<details>
++<summary>
++        Como são tratadas questões envolvendo filhos?
++       </summary>
++<p>
++        Guarda, convivência, alimentos e rotina devem ser analisados considerando a situação concreta e o melhor encaminhamento possível.
++       </p>
++</details>
++<details>
++<summary>
++        O atendimento é presencial ou online?
++       </summary>
++<p>
++        O atendimento pode ser realizado online em todo o Brasil e, quando adequado, presencialmente em Balneário Camboriú.
++       </p>
++</details>
++<details>
++<summary>
++        Quanto custa contratar um advogado de família?
++       </summary>
++<p>
++        Honorários e formato de contratação dependem do tema, da complexidade, da urgência e do trabalho necessário.
++       </p>
++</details>
++<details>
++<summary>
++        O conteúdo do site resolve o meu caso?
++       </summary>
++<p>
++        Não. As informações são gerais e não substituem a análise individual dos fatos, documentos e prazos.
++       </p>
++</details>
++<details>
++<summary>
++        Posso enviar mensagens e documentos pelo WhatsApp?
++       </summary>
++<p>
++        O primeiro contato pode ser feito pelo WhatsApp. A forma segura de envio e análise dos documentos é orientada conforme o caso.
++       </p>
++</details>
++<details>
++<summary>
++        O que acontece depois do primeiro contato?
++       </summary>
++<p>
++        As informações iniciais são organizadas e são indicados documentos e próximos passos que podem ser avaliados.
++       </p>
++</details>
+ </div>
+ </div>
+ </section>
+diff --git a/inventario.html b/inventario.html
+index caa84dc..0921841 100644
+--- a/inventario.html
++++ b/inventario.html
+@@ -11,6 +11,18 @@
+ <link href="/assets/css/fonts.css" rel="stylesheet"/>
+ <link href="/assets/css/icons.css" rel="stylesheet"/>
+ <link href="/assets/css/areas-redesign.css" rel="stylesheet"/>
++<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
++<link href="/assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
++<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
++<link href="/site.webmanifest" rel="manifest"/>
++<meta content="#081725" name="theme-color"/>
++<meta content="website" property="og:type"/>
++<meta content="pt_BR" property="og:locale"/>
++<meta content="Gabriel Corrêa Advocacia" property="og:site_name"/>
++<meta content="https://www.gabrielcorrea.adv.br/inventario.html" property="og:url"/>
++<meta content="https://www.gabrielcorrea.adv.br/assets/img/logo.png" property="og:image"/>
++<meta content="summary_large_image" name="twitter:card"/>
++
+ <meta content="Advogado para Inventário: herdeiros, bens e partilha organizada" property="og:title"/>
+ <meta content="Advogado para Inventário: herdeiros, bens e partilha organizada" name="twitter:title"/>
+ <meta content="Perdeu um familiar e precisa organizar o inventário? Entenda herdeiros, bens, dívidas e documentos necessários." property="og:description"/>
+@@ -81,6 +93,19 @@
+ </div>
+ </div>
+ 
++</div>
++</section>
++<section class="section section-atuacao" id="atuacao" aria-labelledby="atuacao-titulo">
++<div class="shell atuacao-grid">
++<div class="atuacao-copy">
++<p class="eyebrow">Atuação em Inventário e Partilha</p>
++<h2 id="atuacao-titulo">Regularização da herança com economia tributária e destravamento de bens</h2>
++<p>Manter bens em nome de pessoa falecida impede vendas, bloqueia contas bancárias, gera multas sobre o imposto estadual (ITCMD) e desgasta a relação entre os herdeiros. Mesmo quando existem divergências iniciais entre familiares ou testamento, é possível estruturar o inventário de maneira organizada para preservar o valor dos imóveis e evitar que o patrimônio se deteriore durante o processo.</p>
++</div>
++<div class="atuacao-method">
++<p class="atuacao-method-label">Como conduzo</p>
++<ol class="atuacao-steps"><li><span class="atuacao-step-number" aria-hidden="true">01</span><p>Identificação de todos os herdeiros, certidões negativas, matrículas de imóveis e eventual existência de testamento.</p></li><li><span class="atuacao-step-number" aria-hidden="true">02</span><p>Cálculo e planejamento do ITCMD para escolher entre escritura pública em cartório ou inventário judicial célere.</p></li><li><span class="atuacao-step-number" aria-hidden="true">03</span><p>Condução da partilha até o registro formal dos imóveis e liberação dos valores bancários.</p></li></ol>
++</div>
+ </div>
+ </section>
+ <section class="section section-situations" id="situacoes">
+@@ -218,6 +243,54 @@
+         Certidões, documentos pessoais, informações sobre bens, dívidas e documentos do falecido podem ser relevantes.
+        </p>
+ </details>
++<details>
++<summary>
++        Há imóvel sem documentação completa. O que fazer?
++       </summary>
++<p>
++        A situação precisa ser analisada a partir dos documentos existentes, do histórico do imóvel e dos herdeiros.
++       </p>
++</details>
++<details>
++<summary>
++        Dívidas entram no inventário?
++       </summary>
++<p>
++        As obrigações e o patrimônio precisam ser levantados para compreender a sucessão e a partilha.
++       </p>
++</details>
++<details>
++<summary>
++        E se existir conflito entre os herdeiros?
++       </summary>
++<p>
++        O conflito deve ser identificado e organizado para que os pontos controvertidos sejam avaliados.
++       </p>
++</details>
++<details>
++<summary>
++        Posso falar com um advogado sem todos os documentos?
++       </summary>
++<p>
++        Sim. A conversa inicial ajuda a definir o que é prioritário reunir.
++       </p>
++</details>
++<details>
++<summary>
++        O atendimento pode ser online?
++       </summary>
++<p>
++        Sim. O atendimento pode ser realizado online em todo o Brasil e, quando adequado, presencialmente em Balneário Camboriú.
++       </p>
++</details>
++<details>
++<summary>
++        O site substitui a análise do inventário?
++       </summary>
++<p>
++        Não. As informações são gerais e não substituem a análise individual da sucessão.
++       </p>
++</details>
+ </div>
+ </div>
+ </section>
+diff --git a/licitacoes.html b/licitacoes.html
+index 5ca97c9..14ab85f 100644
+--- a/licitacoes.html
++++ b/licitacoes.html
+@@ -11,6 +11,18 @@
+ <link href="/assets/css/fonts.css" rel="stylesheet"/>
+ <link href="/assets/css/icons.css" rel="stylesheet"/>
+ <link href="/assets/css/areas-redesign.css" rel="stylesheet"/>
++<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
++<link href="/assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
++<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
++<link href="/site.webmanifest" rel="manifest"/>
++<meta content="#081725" name="theme-color"/>
++<meta content="website" property="og:type"/>
++<meta content="pt_BR" property="og:locale"/>
++<meta content="Gabriel Corrêa Advocacia" property="og:site_name"/>
++<meta content="https://www.gabrielcorrea.adv.br/licitacoes.html" property="og:url"/>
++<meta content="https://www.gabrielcorrea.adv.br/assets/img/logo.png" property="og:image"/>
++<meta content="summary_large_image" name="twitter:card"/>
++
+ <meta content="Advogado em Licitações: edital, habilitação, recursos e sanções" property="og:title"/>
+ <meta content="Advogado em Licitações: edital, habilitação, recursos e sanções" name="twitter:title"/>
+ <meta content="Sua empresa enfrenta um problema em licitação? Entenda edital, habilitação, recursos, sanções e contratos administrativos." property="og:description"/>
+@@ -71,7 +83,7 @@
+        <span aria-hidden="true">
+ </span>
+ </p>
+-<h1>Ampla atuação em <span style="color: #c97832;">direito licitatório</span> e <span style="color: #c97832;">contratos públicos</span></h1>
++<h1>Ampla atuação em <span class="accent">direito licitatório</span> e <span class="accent">contratos públicos</span></h1>
+ <p class="hero-lead">Apoiamos empresas e agentes públicos na análise de editais, habilitação, sanções, recursos e contratos.</p>
+ <div class="actions">
+ <a class="cro-button cro-button--whatsapp" href="https://wa.me/5547988670233?text=Ol%C3%A1%21%20Quero%20falar%20sobre%20direito%20licitat%C3%B3rio." rel="noopener noreferrer" target="_blank">
+@@ -81,6 +93,19 @@
+ </div>
+ </div>
+ 
++</div>
++</section>
++<section class="section section-atuacao" id="atuacao" aria-labelledby="atuacao-titulo">
++<div class="shell atuacao-grid">
++<div class="atuacao-copy">
++<p class="eyebrow">Atuação em Licitações e Contratos Administrativos</p>
++<h2 id="atuacao-titulo">Defesa técnica para empresas que fornecem ao poder público sob a Lei 14.133/2021</h2>
++<p>Participar de pregões e concorrências exige agilidade para reagir a inabilitações formais excessivas, exigências de atestados desproporcionais e desclassificações de propostas vantajosas. Durante a execução do contrato, o desafio muda de lado: atrasos de pagamento pelo órgão público, desequilíbrio econômico-financeiro e ameaças de sanção administrativa podem comprometer o caixa e a idoneidade da empresa para futuras licitações.</p>
++</div>
++<div class="atuacao-method">
++<p class="atuacao-method-label">Como conduzo</p>
++<ol class="atuacao-steps"><li><span class="atuacao-step-number" aria-hidden="true">01</span><p>Leitura crítica do edital e da documentação de habilitação antes da sessão pública.</p></li><li><span class="atuacao-step-number" aria-hidden="true">02</span><p>Redação de impugnações, recursos administrativos e contrarrazões com base na Lei 14.133/2021 e nos precedentes dos Tribunais de Contas.</p></li><li><span class="atuacao-step-number" aria-hidden="true">03</span><p>Requerimentos de reequilíbrio contratual, defesa em processos sancionadores e medidas judiciais urgentes contra atos ilegais do pregoeiro ou comissão.</p></li></ol>
++</div>
+ </div>
+ </section>
+ <section class="section section-situations" id="situacoes">
+@@ -218,6 +243,54 @@
+         A proposta, o edital, a justificativa da decisão e o momento processual são pontos relevantes.
+        </p>
+ </details>
++<details>
++<summary>
++        Como funciona um recurso administrativo?
++       </summary>
++<p>
++        O recurso depende da fase, do prazo, da decisão e das regras do procedimento.
++       </p>
++</details>
++<details>
++<summary>
++        Recebi uma sanção. O que devo fazer?
++       </summary>
++<p>
++        Preserve a decisão, confira o prazo e organize os documentos antes de apresentar qualquer manifestação.
++       </p>
++</details>
++<details>
++<summary>
++        É possível discutir o equilíbrio do contrato?
++       </summary>
++<p>
++        A possibilidade depende da execução, dos fatos, dos documentos e das cláusulas contratuais.
++       </p>
++</details>
++<details>
++<summary>
++        Posso falar sem ter todos os documentos?
++       </summary>
++<p>
++        Sim. O primeiro contato ajuda a definir o que é prioritário reunir.
++       </p>
++</details>
++<details>
++<summary>
++        O atendimento pode ser online?
++       </summary>
++<p>
++        Sim. O atendimento pode ser realizado online em todo o Brasil e, quando adequado, presencialmente em Balneário Camboriú.
++       </p>
++</details>
++<details>
++<summary>
++        A orientação garante a vitória na licitação?
++       </summary>
++<p>
++        Não. O resultado depende do edital, dos documentos, das decisões e das circunstâncias do procedimento.
++       </p>
++</details>
+ </div>
+ </div>
+ </section>
+diff --git a/pensao-alimenticia.html b/pensao-alimenticia.html
+index 67b0133..c24b809 100644
+--- a/pensao-alimenticia.html
++++ b/pensao-alimenticia.html
+@@ -11,6 +11,18 @@
+ <link href="/assets/css/fonts.css" rel="stylesheet"/>
+ <link href="/assets/css/icons.css" rel="stylesheet"/>
+ <link href="/assets/css/areas-redesign.css" rel="stylesheet"/>
++<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
++<link href="/assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
++<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
++<link href="/site.webmanifest" rel="manifest"/>
++<meta content="#081725" name="theme-color"/>
++<meta content="website" property="og:type"/>
++<meta content="pt_BR" property="og:locale"/>
++<meta content="Gabriel Corrêa Advocacia" property="og:site_name"/>
++<meta content="https://www.gabrielcorrea.adv.br/pensao-alimenticia.html" property="og:url"/>
++<meta content="https://www.gabrielcorrea.adv.br/assets/img/logo.png" property="og:image"/>
++<meta content="summary_large_image" name="twitter:card"/>
++
+ <meta content="Advogado para Pensão Alimentícia: revisão, cobrança e acordo" property="og:title"/>
+ <meta content="Advogado para Pensão Alimentícia: revisão, cobrança e acordo" name="twitter:title"/>
+ <meta content="Precisa cobrar, revisar ou organizar a pensão alimentícia? Entenda documentos, despesas, atrasos e próximos passos." property="og:description"/>
+@@ -81,6 +93,19 @@
+ </div>
+ </div>
+ 
++</div>
++</section>
++<section class="section section-atuacao" id="atuacao" aria-labelledby="atuacao-titulo">
++<div class="shell atuacao-grid">
++<div class="atuacao-copy">
++<p class="eyebrow">Atuação em Pensão Alimentícia</p>
++<h2 id="atuacao-titulo">Fixação justa, revisão atualizada e cobrança eficaz de alimentos</h2>
++<p>O valor da pensão alimentícia responde ao equilíbrio entre a necessidade de quem recebe e a real capacidade financeira de quem paga, sem se limitar ao salário registrado em carteira quando existem outras fontes de renda e sinais exteriores de padrão de vida. Tanto quem precisa garantir o sustento dos filhos quanto quem sofreu redução comprovada de renda precisa de decisão judicial formal, pois acordos verbais não impedem execuções futuras.</p>
++</div>
++<div class="atuacao-method">
++<p class="atuacao-method-label">Como conduzo</p>
++<ol class="atuacao-steps"><li><span class="atuacao-step-number" aria-hidden="true">01</span><p>Organização da planilha detalhada de despesas do alimentando e pesquisa de indícios patrimoniais ou financeiros.</p></li><li><span class="atuacao-step-number" aria-hidden="true">02</span><p>Pedido de alimentos provisórios logo no início do processo, ou ação revisional/exoneratória quando há mudança real de renda ou maioridade com independência.</p></li><li><span class="atuacao-step-number" aria-hidden="true">03</span><p>Execução de parcelas atrasadas pelo rito da prisão civil ou da penhora de bens e bloqueio de contas.</p></li></ol>
++</div>
+ </div>
+ </section>
+ <section class="section section-situations" id="situacoes">
+@@ -207,6 +232,54 @@
+         Um acordo pode ser avaliado quando as condições são claras e a solução protege adequadamente os envolvidos.
+        </p>
+ </details>
++<details>
++<summary>
++        Atraso de poucos meses já pode ser analisado?
++       </summary>
++<p>
++        A situação deve ser avaliada conforme o documento existente, o período, os pagamentos e os caminhos disponíveis.
++       </p>
++</details>
++<details>
++<summary>
++        Preciso guardar comprovantes de pagamento?
++       </summary>
++<p>
++        Sim. Comprovantes, mensagens, acordos e decisões ajudam a reconstruir o histórico da obrigação.
++       </p>
++</details>
++<details>
++<summary>
++        A pensão pode mudar se a renda mudar?
++       </summary>
++<p>
++        Mudanças relevantes podem justificar análise, mas a conclusão depende dos fatos e documentos.
++       </p>
++</details>
++<details>
++<summary>
++        Preciso ter todos os documentos para falar?
++       </summary>
++<p>
++        Não. O primeiro contato pode indicar quais documentos são prioritários.
++       </p>
++</details>
++<details>
++<summary>
++        O atendimento pode ser online?
++       </summary>
++<p>
++        Sim. O atendimento pode ser realizado online em todo o Brasil e, quando adequado, presencialmente em Balneário Camboriú.
++       </p>
++</details>
++<details>
++<summary>
++        O conteúdo do site substitui a análise do caso?
++       </summary>
++<p>
++        Não. As informações são gerais e não substituem a análise individual da situação familiar.
++       </p>
++</details>
+ </div>
+ </div>
+ </section>
+diff --git a/servidores-publicos.html b/servidores-publicos.html
+index ae8b0c7..9c37682 100644
+--- a/servidores-publicos.html
++++ b/servidores-publicos.html
+@@ -11,6 +11,18 @@
+ <link href="/assets/css/fonts.css" rel="stylesheet"/>
+ <link href="/assets/css/icons.css" rel="stylesheet"/>
+ <link href="/assets/css/areas-redesign.css" rel="stylesheet"/>
++<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
++<link href="/assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
++<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
++<link href="/site.webmanifest" rel="manifest"/>
++<meta content="#081725" name="theme-color"/>
++<meta content="website" property="og:type"/>
++<meta content="pt_BR" property="og:locale"/>
++<meta content="Gabriel Corrêa Advocacia" property="og:site_name"/>
++<meta content="https://www.gabrielcorrea.adv.br/servidores-publicos.html" property="og:url"/>
++<meta content="https://www.gabrielcorrea.adv.br/assets/img/logo.png" property="og:image"/>
++<meta content="summary_large_image" name="twitter:card"/>
++
+ <meta content="Advogado para Servidor Público: PAD, defesa e direitos funcionais" property="og:title"/>
+ <meta content="Advogado para Servidor Público: PAD, defesa e direitos funcionais" name="twitter:title"/>
+ <meta content="Servidor público recebeu uma notificação ou responde a PAD? Entenda prazos, documentos, defesa e próximos passos." property="og:description"/>
+@@ -81,6 +93,19 @@
+ </div>
+ </div>
+ 
++</div>
++</section>
++<section class="section section-atuacao" id="atuacao" aria-labelledby="atuacao-titulo">
++<div class="shell atuacao-grid">
++<div class="atuacao-copy">
++<p class="eyebrow">Atuação em Servidores Públicos</p>
++<h2 id="atuacao-titulo">Correção de ilegalidades na carreira, remuneração e processos disciplinares</h2>
++<p>A Administração Pública só pode agir dentro dos limites da lei e do estatuto funcional, mas atrasos em progressões, supressão de adicionais de insalubridade, negativas de licença-prêmio e pagamentos abaixo do piso nacional da categoria são frequentes em municípios e estados. Muitas dessas lesões se renovam mês a mês e exigem o enquadramento correto da tese dos tribunais superiores para recuperar diferenças retroativas dos últimos cinco anos.</p>
++</div>
++<div class="atuacao-method">
++<p class="atuacao-method-label">Como conduzo</p>
++<ol class="atuacao-steps"><li><span class="atuacao-step-number" aria-hidden="true">01</span><p>Análise da ficha funcional, contracheques históricos, lei orgânica e estatuto do ente público.</p></li><li><span class="atuacao-step-number" aria-hidden="true">02</span><p>Requerimento administrativo instruído para interromper prescrição ou constituir prova da negativa.</p></li><li><span class="atuacao-step-number" aria-hidden="true">03</span><p>Ajuizamento de ação ordinária ou mandado de segurança com pedido de implantação imediata em folha e cobrança dos atrasados.</p></li></ol>
++</div>
+ </div>
+ </section>
+ <section class="section section-situations" id="situacoes">
+@@ -218,6 +243,54 @@
+         A possibilidade depende da decisão, do prazo e das regras aplicáveis ao caso concreto.
+        </p>
+ </details>
++<details>
++<summary>
++        Preciso de advogado desde o início?
++       </summary>
++<p>
++        A necessidade e o momento adequado dependem da complexidade, do prazo e do impacto do procedimento.
++       </p>
++</details>
++<details>
++<summary>
++        O que devo separar para a análise?
++       </summary>
++<p>
++        Notificação, portarias, decisões, documentos funcionais, comunicações e informações sobre os fatos podem ser relevantes.
++       </p>
++</details>
++<details>
++<summary>
++        A sindicância pode virar um PAD?
++       </summary>
++<p>
++        A relação entre procedimentos depende do caso, das regras aplicáveis e dos fatos apurados.
++       </p>
++</details>
++<details>
++<summary>
++        Posso falar sem ter todos os documentos?
++       </summary>
++<p>
++        Sim. O primeiro contato ajuda a identificar o que é prioritário reunir.
++       </p>
++</details>
++<details>
++<summary>
++        O atendimento pode ser online?
++       </summary>
++<p>
++        Sim. O atendimento pode ser realizado online em todo o Brasil e, quando adequado, presencialmente em Balneário Camboriú.
++       </p>
++</details>
++<details>
++<summary>
++        A orientação garante o arquivamento do procedimento?
++       </summary>
++<p>
++        Não. O resultado depende dos fatos, das provas, das regras e da decisão da autoridade competente.
++       </p>
++</details>
+ </div>
+ </div>
+ </section>
+diff --git a/trabalhista-empresa.html b/trabalhista-empresa.html
+index dcb104c..d08c954 100644
+--- a/trabalhista-empresa.html
++++ b/trabalhista-empresa.html
+@@ -11,6 +11,18 @@
+ <link href="/assets/css/fonts.css" rel="stylesheet"/>
+ <link href="/assets/css/icons.css" rel="stylesheet"/>
+ <link href="/assets/css/areas-redesign.css" rel="stylesheet"/>
++<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
++<link href="/assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
++<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
++<link href="/site.webmanifest" rel="manifest"/>
++<meta content="#081725" name="theme-color"/>
++<meta content="website" property="og:type"/>
++<meta content="pt_BR" property="og:locale"/>
++<meta content="Gabriel Corrêa Advocacia" property="og:site_name"/>
++<meta content="https://www.gabrielcorrea.adv.br/trabalhista-empresa.html" property="og:url"/>
++<meta content="https://www.gabrielcorrea.adv.br/assets/img/logo.png" property="og:image"/>
++<meta content="summary_large_image" name="twitter:card"/>
++
+ <meta content="Advogado Trabalhista para Empresas: prevenção, defesa e contratos" property="og:title"/>
+ <meta content="Advogado Trabalhista para Empresas: prevenção, defesa e contratos" name="twitter:title"/>
+ <meta content="Sua empresa recebeu uma reclamação ou quer prevenir riscos? Organize documentos, prazos e estratégia trabalhista." property="og:description"/>
+@@ -81,6 +93,19 @@
+ </div>
+ </div>
+ 
++</div>
++</section>
++<section class="section section-atuacao" id="atuacao" aria-labelledby="atuacao-titulo">
++<div class="shell atuacao-grid">
++<div class="atuacao-copy">
++<p class="eyebrow">Atuação em Trabalhista Empresarial</p>
++<h2 id="atuacao-titulo">Segurança jurídica para contratar, organizar escalas e encerrar vínculos sem passivo oculto</h2>
++<p>A maioria das condenações trabalhistas contra pequenas e médias empresas nasce na rotina operacional: aditivos contratuais mal redigidos, escalas de domingo sem critério legal, comissões pagas por fora ou advertências aplicadas sem gradação. Quando a empresa só procura assessoria depois de receber a citação judicial, a margem de defesa já ficou restrita às provas que não foram produzidas no dia a dia.</p>
++</div>
++<div class="atuacao-method">
++<p class="atuacao-method-label">Como conduzo</p>
++<ol class="atuacao-steps"><li><span class="atuacao-step-number" aria-hidden="true">01</span><p>Auditoria dos contratos, jornadas, bancos de horas e recibos atuais da operação.</p></li><li><span class="atuacao-step-number" aria-hidden="true">02</span><p>Adequação documental preventiva com cláusulas claras para admissão, alteração de turno e desligamento.</p></li><li><span class="atuacao-step-number" aria-hidden="true">03</span><p>Defesa contenciosa estratégica, atuando para afastar pedidos genéricos e mitigar riscos financeiros em audiências e acordos.</p></li></ol>
++</div>
+ </div>
+ </section>
+ <section class="section section-situations" id="situacoes">
+@@ -207,6 +232,54 @@
+         Sim. Contratos, jornada, pagamentos e procedimentos internos podem ser analisados para identificar pontos de atenção e organizar melhorias.
+        </p>
+ </details>
++<details>
++<summary>
++        Como analisar um risco trabalhista antes de ele virar processo?
++       </summary>
++<p>
++        A análise preventiva considera fatos, documentos, contratos, práticas internas e histórico de situações semelhantes.
++       </p>
++</details>
++<details>
++<summary>
++        O que fazer quando um empregado questiona horas extras?
++       </summary>
++<p>
++        Preserve controles, escalas, mensagens e documentos relacionados à jornada. A situação precisa ser analisada conforme a rotina efetiva.
++       </p>
++</details>
++<details>
++<summary>
++        A empresa precisa ter todos os documentos para iniciar a conversa?
++       </summary>
++<p>
++        Não. A conversa inicial pode indicar quais documentos são prioritários e quais informações precisam ser complementadas.
++       </p>
++</details>
++<details>
++<summary>
++        O atendimento pode ser feito online?
++       </summary>
++<p>
++        Sim. O atendimento pode ser realizado online em todo o Brasil e, quando adequado, presencialmente em Balneário Camboriú.
++       </p>
++</details>
++<details>
++<summary>
++        Como funciona a contratação?
++       </summary>
++<p>
++        O formato e os honorários dependem da complexidade, urgência e trabalho necessário, com as condições explicadas antes da contratação.
++       </p>
++</details>
++<details>
++<summary>
++        A orientação garante um resultado no processo?
++       </summary>
++<p>
++        Não. A atuação jurídica depende dos fatos, documentos, provas, prazos e decisões de terceiros. O objetivo é organizar uma estratégia responsável.
++       </p>
++</details>
+ </div>
+ </div>
+ </section>
+diff --git a/trabalhista.html b/trabalhista.html
+index 2e9004d..458db8b 100644
+--- a/trabalhista.html
++++ b/trabalhista.html
+@@ -11,6 +11,18 @@
+ <link href="/assets/css/fonts.css" rel="stylesheet"/>
+ <link href="/assets/css/icons.css" rel="stylesheet"/>
+ <link href="/assets/css/areas-redesign.css" rel="stylesheet"/>
++<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
++<link href="/assets/img/favicon-32x32.png" rel="icon" sizes="32x32" type="image/png"/>
++<link href="/assets/img/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
++<link href="/site.webmanifest" rel="manifest"/>
++<meta content="#081725" name="theme-color"/>
++<meta content="website" property="og:type"/>
++<meta content="pt_BR" property="og:locale"/>
++<meta content="Gabriel Corrêa Advocacia" property="og:site_name"/>
++<meta content="https://www.gabrielcorrea.adv.br/trabalhista.html" property="og:url"/>
++<meta content="https://www.gabrielcorrea.adv.br/assets/img/logo.png" property="og:image"/>
++<meta content="summary_large_image" name="twitter:card"/>
++
+ <meta content="Direitos do trabalhador | Gabriel Corrêa Advocacia" property="og:title"/>
+ <meta content="Direitos do trabalhador | Gabriel Corrêa Advocacia" name="twitter:title"/>
+ <meta content="Foi demitido, trabalhou sem registro ou não recebeu tudo? Entenda direitos, documentos e próximos passos." property="og:description"/>
+@@ -81,6 +93,19 @@
+ </div>
+ </div>
+ 
++</div>
++</section>
++<section class="section section-atuacao" id="atuacao" aria-labelledby="atuacao-titulo">
++<div class="shell atuacao-grid">
++<div class="atuacao-copy">
++<p class="eyebrow">Atuação em Trabalhista</p>
++<h2 id="atuacao-titulo">O que define uma reclamação trabalhista consistente</h2>
++<p>Na Justiça do Trabalho, o direito raramente se perde por falta de previsão legal, mas pela ausência de prova organizada antes do rompimento do contrato. Mensagens de escala fora do expediente, contracheques com descontos irregulares, ausência de depósitos de FGTS ou funções acumuladas sem contrapartida precisam ser documentados enquanto os registros ainda estão acessíveis. Pedir demissão por impulso, sem avaliar a hipótese de rescisão indireta, costuma custar a multa de 40% do FGTS, o aviso prévio e o seguro-desemprego.</p>
++</div>
++<div class="atuacao-method">
++<p class="atuacao-method-label">Como conduzo</p>
++<ol class="atuacao-steps"><li><span class="atuacao-step-number" aria-hidden="true">01</span><p>Levantamento de holerites, extrato analítico do FGTS, registros de ponto e provas digitais.</p></li><li><span class="atuacao-step-number" aria-hidden="true">02</span><p>Cálculo preliminar das verbas devidas e definição entre notificação, rescisão indireta ou ação após o desligamento.</p></li><li><span class="atuacao-step-number" aria-hidden="true">03</span><p>Instrução probatória focada em impugnar controles de ponto britânicos e demonstrar a realidade da rotina de trabalho.</p></li></ol>
++</div>
+ </div>
+ </section>
+ <section class="section section-situations" id="situacoes">
+-- 
+2.43.0
+
