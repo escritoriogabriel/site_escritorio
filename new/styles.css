@@ -1170,6 +1170,24 @@ p {
   transition: transform .24s var(--ease), background-color .2s var(--ease), box-shadow .2s var(--ease);
 }
 
+.site-header.is-hidden {
+  transform: translateY(-110%);
+}
+
+#situacoes.is-targeted .situations-intro-row,
+#situacoes.is-targeted .situation-grid,
+#situacoes.is-targeted .situations-cta {
+  animation: situations-arrival .8s var(--ease) both;
+}
+
+#situacoes.is-targeted .situation-grid {
+  animation-delay: .08s;
+}
+
+#situacoes.is-targeted .situations-cta {
+  animation-delay: .14s;
+}
+
 .mobile-header-cta {
   display: none;
 }
@@ -1428,10 +1446,6 @@ p {
     flex-basis: 16px;
   }
 
-  .site-header.is-hidden {
-    transform: translateY(-110%);
-  }
-
   .situation-card {
     min-height: 80px;
     padding: 20px 15px;
@@ -1513,4 +1527,15 @@ p {
   0%, 100% { transform: translateY(0); }
   35% { transform: translateY(-4px) rotate(-1deg); }
   70% { transform: translateY(0) rotate(1deg); }
+}
+
+@keyframes situations-arrival {
+  0% {
+    opacity: .72;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }

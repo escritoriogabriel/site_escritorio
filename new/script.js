@@ -167,6 +167,7 @@
   const urgentCallout = document.querySelector('[data-urgent-callout]');
   const summaryCards = [...document.querySelectorAll('[data-summary-card]')];
   const faqList = document.querySelector('[data-faq-list]');
+  let situationArrivalTimer;
 
   const renderFaq = (area = 'geral') => {
     if (!faqList) return;
@@ -216,7 +217,16 @@
     });
 
     if (shouldScroll) {
-      document.querySelector('#situacoes')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      const situationsSection = document.querySelector('#situacoes');
+      if (situationsSection) {
+        const headerHeight = document.querySelector('.site-header')?.offsetHeight || 0;
+        const targetTop = Math.max(0, situationsSection.getBoundingClientRect().top + window.scrollY - headerHeight - 14);
+        window.scrollTo({ top: targetTop, behavior: 'smooth' });
+        situationsSection.classList.remove('is-targeted');
+        window.requestAnimationFrame(() => situationsSection.classList.add('is-targeted'));
+        window.clearTimeout(situationArrivalTimer);
+        situationArrivalTimer = window.setTimeout(() => situationsSection.classList.remove('is-targeted'), 1100);
+      }
     }
   };
 
@@ -269,7 +279,7 @@
   const updateHeader = () => {
     const currentScrollY = window.scrollY;
     header?.classList.toggle('scrolled', currentScrollY > 16);
-    if (window.matchMedia('(max-width: 680px)').matches && currentScrollY > 80) {
+    if (currentScrollY > 80) {
       header?.classList.toggle('is-hidden', currentScrollY > lastScrollY + 8);
       if (currentScrollY < lastScrollY - 8) header?.classList.remove('is-hidden');
     } else {
