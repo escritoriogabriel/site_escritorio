@@ -276,18 +276,39 @@
 
   const header = document.querySelector('[data-header]');
   let lastScrollY = window.scrollY;
+  let headerHidden = false;
+  let scrollFrame = null;
+  const scrollDirectionThreshold = 12;
+
   const updateHeader = () => {
     const currentScrollY = window.scrollY;
     header?.classList.toggle('scrolled', currentScrollY > 16);
-    if (currentScrollY > 80) {
-      header?.classList.toggle('is-hidden', currentScrollY > lastScrollY + 8);
-      if (currentScrollY < lastScrollY - 8) header?.classList.remove('is-hidden');
-    } else {
-      header?.classList.remove('is-hidden');
+    if (currentScrollY <= 80) {
+      headerHidden = false;
+    } else if (currentScrollY > lastScrollY + scrollDirectionThreshold) {
+      headerHidden = true;
+    } else if (currentScrollY < lastScrollY - scrollDirectionThreshold) {
+      headerHidden = false;
     }
+    header?.classList.toggle('is-hidden', headerHidden);
     lastScrollY = currentScrollY;
+    scrollFrame = null;
   };
-  window.addEventListener('scroll', updateHeader, { passive: true });
+
+  const handleScroll = () => {
+    if (scrollFrame !== null) return;
+    scrollFrame = window.requestAnimationFrame(updateHeader);
+  };
+
+  window.addEventListener('scroll', handleScroll, { passive: true });
+  window.addEventListener('resize', () => {
+    if (window.innerWidth <= 680) {
+      headerHidden = false;
+      header?.classList.remove('is-hidden');
+    } else {
+      updateHeader();
+    }
+  }, { passive: true });
   updateHeader();
 
   const floatingWhatsapp = document.querySelector('.floating-whatsapp');
