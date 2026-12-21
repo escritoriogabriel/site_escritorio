@@ -1539,3 +1539,328 @@ p {
     transform: translateY(0);
   }
 }
+
+/* Mobile compact scale: preserve hierarchy without letting one block fill the viewport. */
+@media (max-width: 680px) {
+  body {
+    font-size: 14px;
+  }
+
+  .container {
+    width: min(var(--max), calc(100% - 24px));
+  }
+
+  .hero {
+    padding: 48px 0 42px;
+  }
+
+  .section,
+  .contact-section {
+    padding: 48px 0;
+  }
+
+  h1 {
+    margin-bottom: 14px;
+    font-size: 2rem;
+    line-height: 1.12;
+  }
+
+  h2,
+  .contact-inner h2 {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    line-height: 1.16;
+  }
+
+  h3 {
+    font-size: 14px;
+    line-height: 1.22;
+  }
+
+  p,
+  .hero-lede,
+  .section-heading-copy,
+  .contact-lede,
+  .about-copy p {
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .header-inner {
+    height: 60px;
+    gap: 8px;
+  }
+
+  .brand img {
+    height: 25px;
+    max-width: 138px;
+  }
+
+  .mobile-header-cta {
+    min-height: 36px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .mobile-header-cta[data-whatsapp]::before {
+    width: 14px;
+    height: 14px;
+    flex-basis: 14px;
+  }
+
+  .hero-actions {
+    gap: 14px;
+  }
+
+  .hero-actions .button {
+    min-height: 40px;
+    padding: 9px 14px;
+    font-size: 12px;
+  }
+
+  .hero-facts {
+    gap: 6px 8px;
+    margin-top: 24px;
+    padding-top: 14px;
+    font-size: 11px;
+  }
+
+  .hero-facts li {
+    padding: 5px 9px;
+  }
+
+  .section-heading-row {
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+
+  .areas-list {
+    gap: 8px;
+  }
+
+  .area-row {
+    gap: 3px 8px;
+    padding: 12px 12px;
+    border-radius: 8px;
+  }
+
+  .area-row strong {
+    font-size: 14px;
+    line-height: 1.2;
+  }
+
+  .area-row > span:not(.row-arrow) {
+    font-size: 12px;
+    line-height: 1.35;
+  }
+
+  .row-arrow {
+    font-size: 15px;
+  }
+
+  .situations-intro-row {
+    gap: 18px;
+  }
+
+  .urgent-callout {
+    gap: 5px;
+    padding: 14px 14px;
+    border-left-width: 3px;
+  }
+
+  .urgent-label,
+  .urgent-callout b {
+    font-size: 11px;
+  }
+
+  .urgent-callout strong {
+    font-size: 14px;
+  }
+
+  .urgent-callout > span:not(.urgent-pulse):not(.urgent-label) {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .area-filter-bar {
+    gap: 6px;
+    margin-top: 20px;
+  }
+
+  .filter-tab {
+    min-height: 32px;
+    padding: 6px 10px;
+    font-size: 11px;
+  }
+
+  .situation-grid {
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .situation-card {
+    min-height: 68px;
+    padding: 14px 12px;
+    border-radius: 9px;
+  }
+
+  .card-area-label {
+    margin-bottom: 5px;
+    font-size: 10px;
+  }
+
+  .situation-card h3 {
+    margin-bottom: 5px;
+    font-size: 14px;
+    line-height: 1.22;
+  }
+
+  .situation-card p {
+    margin-bottom: 10px;
+    font-size: 12px;
+    line-height: 1.42;
+  }
+
+  .card-action,
+  .situations-footer,
+  .situations-footer .text-link {
+    font-size: 11px;
+  }
+
+  .situations-footer {
+    gap: 10px;
+    padding-top: 18px;
+  }
+
+  .situations-cta {
+    gap: 12px;
+    margin-top: 18px;
+    padding: 14px 12px;
+  }
+
+  .situations-cta strong {
+    margin-bottom: 3px;
+    font-size: 14px;
+  }
+
+  .situations-cta p {
+    font-size: 12px;
+  }
+
+  .situations-cta .button,
+  .footer-whatsapp,
+  .contact-inner .button {
+    min-height: 40px;
+    padding: 9px 12px;
+    font-size: 12px;
+  }
+
+  .about-grid {
+    gap: 24px;
+  }
+
+  .about-photo {
+    max-width: 190px;
+  }
+
+  .about-copy .text-link,
+  .article-body .text-link {
+    font-size: 11px;
+  }
+
+  .process-grid,
+  .faq-grid {
+    gap: 24px;
+  }
+
+  .step h3,
+  .article-body h3 {
+    font-size: 14px;
+  }
+
+  .step p,
+  .article-body p {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .faq-list summary {
+    gap: 12px;
+    padding: 13px 0;
+    font-size: 14px;
+    line-height: 1.3;
+  }
+
+  .faq-list summary span {
+    font-size: 18px;
+  }
+
+  .faq-list details p {
+    margin: -2px 24px 14px 0;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .contact-section {
+    padding: 56px 0;
+  }
+
+  .contact-lede {
+    margin-bottom: 20px;
+  }
+
+  .contact-details {
+    gap: 7px;
+    margin-top: 22px;
+    font-size: 11px;
+  }
+
+  .site-footer {
+    padding: 44px 0 20px;
+  }
+
+  .footer-heading {
+    gap: 18px;
+    padding-bottom: 22px;
+  }
+
+  .footer-heading h2 {
+    font-size: 1.5rem;
+  }
+
+  .footer-kicker,
+  .footer-label {
+    margin-bottom: 6px;
+    font-size: 10px;
+  }
+
+  .footer-contact-column strong,
+  .footer-address-column strong {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .footer-contact-column p,
+  .footer-address-column address,
+  .footer-map-link {
+    font-size: 12px;
+    line-height: 1.45;
+  }
+
+  .footer-location-grid {
+    gap: 20px;
+    padding: 24px 0 26px;
+  }
+
+  .footer-bottom {
+    gap: 8px;
+    padding-top: 14px;
+    font-size: 10px;
+  }
+
+  .floating-whatsapp {
+    min-height: 44px;
+    padding: 0 14px;
+    font-size: 12px;
+  }
+}
