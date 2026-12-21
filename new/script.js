@@ -108,44 +108,35 @@
 
   const commonFaq = [
     ['O atendimento pode ser feito totalmente online?', 'Sim. Realizo consultas por WhatsApp ou videoconferência, com envio digital de documentos e assinatura eletrônica. Se preferir, atendo presencialmente em Balneário Camboriú, SC.'],
-    ['O que devo enviar na primeira mensagem?', 'Informe o que aconteceu, a data dos fatos e se existe audiência ou prazo correndo. Se tiver intimação, contrato, termo de rescisão ou decisão administrativa, envie junto.'],
-    ['Vocês atendem casos urgentes com prazo próximo?', 'Sim. Avise logo na primeira mensagem quando houver intimação, audiência marcada, mandado ou prazo recursal. A leitura do documento e a verificação do vencimento têm prioridade.'],
     ['Como são informados os valores e a contratação?', 'Após analisar o caso e definir o serviço necessário, apresento a proposta de honorários e a forma de pagamento antes de qualquer compromisso. Você decide se deseja contratar.'],
     ['Vocês atendem clientes de outros estados?', 'Sim. O processo eletrônico permite atuar em Santa Catarina e em outros estados, com atendimento online, conforme a natureza do caso.']
   ];
 
   const areaFaq = {
     trabalhista: [
-      ['Quais documentos ajudam a analisar uma rescisão?', 'Envie o termo de rescisão, contracheques, carteira de trabalho, extrato do FGTS e mensagens que ajudem a esclarecer a relação de trabalho.'],
       ['Trabalhei sem registro. Ainda posso buscar meus direitos?', 'É possível analisar o vínculo a partir de provas de subordinação, pessoalidade, frequência e pagamentos, mesmo sem anotação na carteira.'],
       ['Como saber se houve rescisão indireta?', 'A análise considera faltas graves do empregador, como atraso salarial, ausência de registro, falta de depósitos ou assédio, além das provas disponíveis.'],
-      ['Acidente ou doença do trabalho gera estabilidade?', 'Depende do diagnóstico, do afastamento, do nexo com o trabalho e dos documentos médicos. O caso deve ser examinado individualmente.'],
       ['Posso cobrar horas extras sem controle de ponto?', 'Sim. Mensagens, escalas, testemunhas, registros de acesso e outros elementos podem ajudar a demonstrar a jornada efetiva.']
     ],
     familia: [
-      ['É possível fazer divórcio sem audiência?', 'Em alguns casos, o divórcio pode ser feito em cartório; em outros, é necessário processo judicial. A escolha depende da existência de filhos menores, consenso e patrimônio.'],
+      ['É possível fazer divórcio sem audiência?', 'Sim, é possível. Em alguns casos, o divórcio pode ser feito em cartório; em outros, é necessário processo judicial. A escolha depende da existência de filhos menores, consenso e patrimônio.'],
       ['Como funciona a definição de guarda e convivência?', 'A prioridade é proteger a rotina e o melhor interesse dos filhos, organizando responsabilidades, períodos de convivência e decisões importantes.'],
       ['A pensão alimentícia pode ser revisada?', 'Sim. Mudanças relevantes na necessidade de quem recebe ou na capacidade de quem paga podem justificar revisão, mediante análise dos documentos.'],
-      ['Como proteger os bens em uma partilha?', 'É importante reunir documentos de imóveis, veículos, contas, empresas e dívidas para identificar o patrimônio e o regime de bens aplicável.'],
       ['Quando é possível fazer inventário em cartório?', 'O inventário extrajudicial depende do atendimento dos requisitos legais e do consenso entre os herdeiros, além da documentação necessária.']
     ],
     criminal: [
       ['O que fazer ao receber uma intimação criminal?', 'Não ignore o prazo e evite prestar declarações sem entender a condição em que foi chamado. Envie o documento para análise imediata.'],
       ['O que acontece em uma audiência de custódia?', 'O juiz avalia a legalidade da prisão e a necessidade de manutenção, substituição ou relaxamento da medida, com atuação da defesa.'],
-      ['Quando cabe um Habeas Corpus?', 'O instrumento pode ser avaliado quando há ameaça ou restrição ilegal à liberdade de locomoção, sempre conforme os fatos e documentos do caso.'],
       ['Posso ser acompanhado por advogado na delegacia?', 'Sim. A defesa pode orientar o cliente, acompanhar o depoimento e verificar a regularidade dos atos praticados.'],
       ['Como funciona a defesa em um processo criminal?', 'A estratégia considera a imputação, as provas, os prazos, as nulidades possíveis e a melhor forma de apresentar a versão da defesa.']
     ],
     servidores: [
-      ['O que fazer ao receber uma notificação funcional?', 'Confira o prazo, preserve o documento completo e evite responder sem analisar o ato, os fatos imputados e as provas disponíveis.'],
       ['Como funciona a defesa em um PAD?', 'A defesa acompanha a portaria, a instrução, as provas, as testemunhas e os prazos para apresentar manifestação técnica.'],
       ['Uma demissão administrativa pode ser anulada?', 'A possibilidade depende de vícios no procedimento, falta de prova, desproporcionalidade, prescrição ou violação das garantias de defesa.'],
       ['Quando cabe reintegração ao cargo?', 'A reintegração pode ser analisada quando a demissão é anulada ou reconhecida como ilegal na via administrativa ou judicial.'],
-      ['Servidor estadual, municipal ou federal pode ser atendido?', 'Sim. A análise considera o estatuto aplicável, o órgão responsável, o procedimento e os prazos específicos de cada carreira.']
     ],
     concursos: [
       ['Tenho direito à nomeação no cadastro reserva?', 'A resposta depende da classificação, do edital, de novas contratações e de eventual preterição, além das provas do caso concreto.'],
-      ['Uma questão de prova pode ser anulada?', 'É possível avaliar erro grosseiro, conteúdo fora do edital, mais de uma resposta correta ou outro vício que comprometa a igualdade do certame.'],
       ['Fui excluído do concurso. O que posso fazer?', 'O ato de exclusão, o edital e o prazo precisam ser analisados rapidamente para verificar recurso administrativo ou medida judicial.'],
       ['Como contestar a inclusão ou exclusão em lista de cotas?', 'A contestação depende dos critérios do edital, dos documentos apresentados e da motivação do ato da banca ou comissão.'],
       ['Posso questionar resultado de exame médico ou físico?', 'Sim. Laudos, critérios do edital e a forma do exame podem ser examinados para verificar inconsistências ou ilegalidades.']

@@ -312,7 +312,6 @@ p {
 /* Hero */
 .hero {
   background: linear-gradient(135deg, var(--ivory) 0%, var(--paper) 72%);
-  border-bottom: 1px solid var(--line);
   padding: clamp(64px, 8vw, 108px) 0 clamp(56px, 7vw, 88px);
 }
 
@@ -501,9 +500,9 @@ p {
 
 .urgent-callout b {
   margin-top: 6px;
-  color: var(--red);
-  font-size: 14px;
-  font-weight: 700;
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .urgent-pulse {
@@ -702,7 +701,7 @@ p {
 
 .step {
   display: block;
-  padding: 22px 0;
+  padding: 15px 10px 0px 10px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -1480,7 +1479,7 @@ p {
   }
 
   .floating-whatsapp {
-    position: relative;
+    position: fixed;
   }
 
   .floating-whatsapp-bubble {
@@ -1545,7 +1544,7 @@ p {
   .site-header,
   main,
   .site-footer {
-    padding-inline: 10px;
+    padding-inline: 0px;
   }
 
   body {
@@ -1557,12 +1556,12 @@ p {
   }
 
   .hero {
-    padding: 48px 0 42px;
+    padding: 48px 15px 10px 15px;
   }
 
   .section,
   .contact-section {
-    padding: 48px 0;
+    padding: 48px 15px 15px 15px;
   }
 
   h1 {
@@ -1595,6 +1594,7 @@ p {
   .header-inner {
     height: 60px;
     gap: 8px;
+    padding: 15px 15px 15px 15px;
   }
 
   .brand img {
@@ -1676,7 +1676,7 @@ p {
 
   .urgent-label,
   .urgent-callout b {
-    font-size: 11px;
+    font-size: 13px;
   }
 
   .urgent-callout strong {
@@ -1712,7 +1712,7 @@ p {
 
   .card-area-label {
     margin-bottom: 5px;
-    font-size: 10px;
+    font-size: 14px;
   }
 
   .situation-card h3 {
@@ -1859,7 +1859,7 @@ p {
 
   .footer-location-grid {
     gap: 20px;
-    padding: 24px 0 26px;
+    padding: 15px 15px 15px 15px;
   }
 
   .footer-bottom {
