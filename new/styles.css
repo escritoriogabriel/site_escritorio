@@ -1542,12 +1542,18 @@ p {
 
 /* Mobile compact scale: preserve hierarchy without letting one block fill the viewport. */
 @media (max-width: 680px) {
+  .site-header,
+  main,
+  .site-footer {
+    padding-inline: 10px;
+  }
+
   body {
     font-size: 14px;
   }
 
   .container {
-    width: min(var(--max), calc(100% - 24px));
+    width: 100%;
   }
 
   .hero {
@@ -1766,6 +1772,10 @@ p {
   .about-copy .text-link,
   .article-body .text-link {
     font-size: 11px;
+  }
+
+  .hero-actions .text-link {
+    align-self: center;
   }
 
   .process-grid,
