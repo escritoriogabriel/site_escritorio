@@ -26,12 +26,19 @@
 
   const initAnalytics = () => {
     if (!config.gaMeasurementId) return;
+    if (window.__gcAnalyticsInitialized) return;
+    window.__gcAnalyticsInitialized = true;
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
     window.gtag('js', new Date());
     window.gtag('config', config.gaMeasurementId, { anonymize_ip: true });
-    loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(config.gaMeasurementId)}`, 'ga4-script');
-    if (config.googleAdsId) window.gtag('config', config.googleAdsId);
+    // The Google tag (AW-18128635569) is installed directly in the <head> of each
+    // page under /new/. Only load/configure it here as a fallback when it is missing.
+    const hasGoogleAdsTag = document.querySelector('script[src*="googletagmanager.com/gtag/js?id=AW-18128635569"]');
+    if (!hasGoogleAdsTag) {
+      loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(config.gaMeasurementId)}`, 'ga4-script');
+      if (config.googleAdsId) window.gtag('config', config.googleAdsId);
+    }
     if (config.clarityId) {
       window.clarity = window.clarity || function () { (window.clarity.q = window.clarity.q || []).push(arguments); };
       const clarityScript = document.createElement('script');
